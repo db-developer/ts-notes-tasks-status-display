@@ -7,6 +7,7 @@
  *  Issues:
  *  - #3 Generate the CSS from the settings
  *  - #8 Select colors and units in the status dialog instead of typing them
+ *  - #21 The strike-through starts before the text in Live Preview
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -51,7 +52,7 @@ function page(text: string, ...characters: string[]): Document {
 
     const line = editor.appendChild(doc.createElement("div"));
     line.className = "HyperMD-task-line";
-    line.innerHTML = "<span class='cm-formatting-list'></span><label><input class='task-list-item-checkbox'></label><span class='cm-list-1'></span>";
+    line.innerHTML = "<span class='cm-formatting-list'></span><label class='task-list-label'><input class='task-list-item-checkbox'></label><span class='cm-list-1'></span>";
     line.setAttribute("data-task", character);
   }
 
@@ -123,6 +124,26 @@ describe("02.10.css.generate.test.ts", () => {
 
       expect([".tasks-list-text", ".cm-list-1", ".cm-formatting-list", "li", ".HyperMD-task-line"].map(mark))
         .toEqual([true, true, false, false, false]);
+    });
+
+    it.each([["ltr", "0.28em"], ["rtl", "-0.28em"]])("hides the line on the space before the text in Live Preview, %s (#21)", (direction, shift) => {
+      const doc   = page(css({ status: "-", strikethrough: true }), "-");
+      const label = defined(doc.querySelector("label"), "label");
+      const first = defined(doc.querySelector(".cm-list-1"), "text");
+      const next  = defined(first.parentElement, "line").appendChild(doc.createElement("span"));
+      const masks = (element: Element): boolean => rulesFor(doc, element).includes(`)) ${shift} 0px repeat-y`);
+
+      defined(first.parentElement, "line").setAttribute("dir", direction);
+      expect([first, next, label, defined(doc.querySelector(".tasks-list-text"), "reading view")].map(masks)).toEqual([true, false, false, false]);
+
+      // the editor puts an image without content next to the checkbox
+      label.after(doc.createElement("img"));
+      defined(doc.querySelector("img"), "img").className = "cm-widgetBuffer";
+      expect([first, next].map(masks)).toEqual([true, false]);
+    });
+
+    it("hides nothing if the text is not struck through (#21)", () => {
+      expect(css({ status: "x", strikethrough: false })).not.toContain("gradient");
     });
 
     it("removes the strike-through of Obsidian if it is off", () => {

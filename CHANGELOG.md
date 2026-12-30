@@ -30,6 +30,12 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [0.1.1] - \<date\>
+
+### Fixed
+
+- In Live Preview, the strike-through starts at the text of the task, no longer at the space before it (#21)
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

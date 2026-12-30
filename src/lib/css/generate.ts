@@ -13,6 +13,7 @@
  *  Issues:
  *  - #3 Generate the CSS from the settings
  *  - #8 Select colors and units in the status dialog instead of typing them
+ *  - #21 The strike-through starts before the text in Live Preview
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -38,6 +39,7 @@ import type { StatusDisplay,
 interface Selectors {
   line:     string[];
   text:     string[];
+  start:    string;
   checkbox: string[];
 }
 
@@ -47,6 +49,10 @@ const EDITORLINE  = ".markdown-source-view.mod-cm6 .HyperMD-task-line";
 const PREVIEWITEM = ".markdown-rendered li.task-list-item";
 // The text of a task in Live Preview, without list marker and indentation.
 const EDITORTEXT  = "> span:not(.cm-formatting-list):not(.cm-hmd-list-indent)";
+// The element after the checkbox in Live Preview; it starts with a space.
+const EDITORSTART = "> :is(.task-list-label + span, .task-list-label + .cm-widgetBuffer + span)";
+// The width of that space, a little more than in most fonts.
+const SPACEWIDTH  = "0.28em";
 
 /**
  *  Returns the values of the attribute `data-task` that belong to the status:
@@ -85,6 +91,7 @@ function selectorsFor(status: string, known: ReadonlySet<string>): Selectors {
   return {
     line:     [line, item],
     text:     [`${line} ${EDITORTEXT}`, `${item} > .tasks-list-text`],
+    start:    `${line} ${EDITORSTART}`,
     checkbox: [`${line} .task-list-item-checkbox`, `${item} > .task-list-item-checkbox`, `${item} > p > .task-list-item-checkbox`]
   };
 }
@@ -171,6 +178,38 @@ function symbolDeclarations(display: StatusDisplay): string[] {
 }
 
 /**
+ *  Builds the declaration that hides the line on the space before the text. The
+ *  space and the text share one element, and CSS cannot start a line later, so a
+ *  mask hides the space. Its second layer keeps the lower part of the element,
+ *  where a letter like `j` reaches into the space.
+ *
+ *  @param shift - How far the mask is moved: to the right, or to the left if
+ *    negative.
+ *
+ *  @returns The declaration, without semicolon.
+ *
+ *  @issues #21
+ */
+function spaceMask(shift: string): string {
+  return `mask: linear-gradient(#000, #000) ${shift} 0 repeat-y no-clip, linear-gradient(transparent 75%, #000 0) no-clip`;
+}
+
+/**
+ *  Builds the rules that strike through the text of a task.
+ *
+ *  @param selectors - The selectors of the status.
+ *
+ *  @returns The rules as CSS.
+ *
+ *  @issues #3, #21
+ */
+function strikeRules(selectors: Selectors): string {
+  return rule(selectors.text, ["text-decoration: line-through"])
+       + rule([`${selectors.start}:dir(ltr)`], [spaceMask(SPACEWIDTH)])
+       + rule([`${selectors.start}:dir(rtl)`], [spaceMask(`-${SPACEWIDTH}`)]);
+}
+
+/**
  *  Builds all rules of one status.
  *
  *  @param display - The status to display.
@@ -187,7 +226,7 @@ function statusRules(display: StatusDisplay, known: ReadonlySet<string>): string
        + rule(selectors.checkbox.map(selector => `${selector}::after`), symbolDeclarations(display))
        // Obsidian strikes through the whole line; it has to go in both cases
        + rule(selectors.line, ["text-decoration: none"])
-       + (display.strikethrough ? rule(selectors.text, ["text-decoration: line-through"]) : "");
+       + (display.strikethrough ? strikeRules(selectors) : "");
 }
 
 /**
