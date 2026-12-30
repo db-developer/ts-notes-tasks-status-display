@@ -15,6 +15,7 @@
  *  - #7 Code review before the first release
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #15 Discard changes in the status dialog on mobile devices
+ *  - #16 The status dialog leaves a listener at its window
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -50,6 +51,8 @@ interface FieldElements { inputEl: HTMLInputElement; problemEl: HTMLElement }
 export class StatusModal extends Modal {
   private readonly draft: StatusDisplay;
   private readonly fields = new Map<TextField, FieldElements>();
+  // Removes the listener at the window, which outlives the dialog.
+  private readonly listeners = new AbortController();
 
   private isdone          = false;
   private iswindowclosing = false;
@@ -77,7 +80,7 @@ export class StatusModal extends Modal {
   /**
    *  Builds the fields of the dialog. Obsidian calls this when the dialog opens.
    *
-   *  @issues #4, #8, #15
+   *  @issues #4, #8, #15, #16
    */
   override onOpen(): void {
     this.setTitle(I18N("modal.title"));
@@ -123,15 +126,17 @@ export class StatusModal extends Modal {
     }
 
     // Obsidian closes the dialog together with its window; it must not stay open then
-    this.containerEl.win.addEventListener("pagehide", () => { this.iswindowclosing = true; });
+    this.containerEl.win.addEventListener("pagehide", () => { this.iswindowclosing = true; }, { signal: this.listeners.signal });
   }
 
   /**
-   *  Removes the fields. Obsidian calls this when the dialog was closed.
+   *  Removes the fields and the listener at the window. Obsidian calls this when
+   *  the dialog was closed.
    *
-   *  @issues #4
+   *  @issues #4, #16
    */
   override onClose(): void {
+    this.listeners.abort();
     this.contentEl.empty();
   }
 

@@ -11,6 +11,7 @@
  *  - #9 Offer more colors of the theme, with translated names
  *  - #14 The color picker shows black for theme colors in other forms than rgb()
  *  - #15 Discard changes in the status dialog on mobile devices
+ *  - #16 The status dialog leaves a listener at its window
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -512,6 +513,18 @@ describe("05.00.ui.StatusModal.test.ts", () => {
       expect([wrong.canDismiss(), right.canDismiss()]).toEqual([false, true]);
       expect([problems(wrong), problems(right)].map(found => Object.keys(found))).toEqual([["Status character"], []]);
       expect([wrong.isOpen, right.isOpen]).toEqual([true, true]);
+    });
+
+    it.each([
+      ["the close button", (modal: StatusModal & Reachable): void => { modal.closeEl.click(); }],
+      ["Escape",           (modal: StatusModal & Reachable): void => { press(modal); }]
+    ])("leaves no listener at its window after it was closed with %s (#16)", (_, leave) => {
+      const { modal } = openModal(createStatus({ status: "*" }));
+
+      leave(modal);
+      window.dispatchEvent(new Event("pagehide"));
+
+      expect(invalid<{ iswindowclosing: boolean }>(modal).iswindowclosing).toBe(false);
     });
 
     it("closes together with its window, and saves only a valid row", () => {
