@@ -155,6 +155,21 @@ describe("05.00.ui.StatusModal.test.ts", () => {
       modal.closeEl.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 2 }));
       expect(modal.isOpen).toBe(false);
     });
+    it("removes each pagehide listener from its original window on close or Escape", () => {
+      const win = new EventTarget();
+      const added = vi.spyOn(win, "addEventListener");
+      const removed = vi.spyOn(win, "removeEventListener");
+      for (const escape of [false, true]) {
+        const modal = new StatusModal(APP, createStatus({ status: "*" }), [], vi.fn());
+        Object.defineProperty(modal.containerEl, "win", { value: win, configurable: true });
+        modal.open();
+        Object.defineProperty(modal.containerEl, "win", { value: window });
+        if (escape) press(modal);
+        else invalid<Reachable>(modal).closeEl.click();
+        expect(removed.mock.calls).toEqual(added.mock.calls.map(([event, listener]) => [event, listener]));
+      }
+      expect(added).toHaveBeenCalledTimes(2);
+    });
     it("closes together with its window, and saves only a valid row", () => {
       const wrong = openModal(createStatus()), right = openModal(createStatus({ status: "*" }));
       window.dispatchEvent(new Event("pagehide"));

@@ -37,6 +37,8 @@ export class StatusModal extends Modal {
   private readonly fields = new Map<TextField, FieldElements>();
   private isDone          = false;
   private isWindowClosing = false;
+  private dialogWindow: Window | undefined;
+  private readonly onPageHide = (): void => { this.isWindowClosing = true; };
 
   /**
    * @param others  the status characters of all other rows
@@ -66,10 +68,13 @@ export class StatusModal extends Modal {
     this.addColorField("borderColor", I18N("field.border.color.name"),  I18N("field.border.color.desc"));
     this.addTextField("borderRadius", I18N("field.border.radius.name"), I18N("field.border.radius.desc"));
     // Obsidian closes the dialog together with its window; it must not stay open then
-    this.containerEl.win.addEventListener("pagehide", () => { this.isWindowClosing = true; }, { once: true });
+    this.dialogWindow = this.containerEl.win;
+    this.dialogWindow.addEventListener("pagehide", this.onPageHide, { once: true });
   }
 
   override onClose(): void {
+    this.dialogWindow?.removeEventListener("pagehide", this.onPageHide);
+    this.dialogWindow = undefined;
     this.contentEl.empty();
   }
 
