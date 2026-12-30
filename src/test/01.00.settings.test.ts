@@ -7,6 +7,7 @@
  *  Issues:
  *  - #3 Generate the CSS from the settings
  *  - #8 Select colors and units in the status dialog instead of typing them
+ *  - #14 The color picker shows black for theme colors in other forms than rgb()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -16,8 +17,10 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { createDefaultSettings,
-         createStatus } from "../lib/settings";
+import      { createDefaultSettings,
+              createStatus  } from "../lib/settings";
+import      { invalid       } from "./helpers";
+import type { StatusDisplay } from "../lib/settings";
 
 describe("01.00.settings.test.ts", () => {
   describe("Testing function 'createDefaultSettings'", () => {
@@ -34,6 +37,12 @@ describe("01.00.settings.test.ts", () => {
       const first = createDefaultSettings();
       first.statuses.pop();
       expect(createDefaultSettings().statuses).toHaveLength(3);
+    });
+  });
+
+  describe("Testing parameters of function 'createStatus'", () => {
+    it.each([null, undefined])("returns a status with empty fields for %s (#14)", value => {
+      expect(createStatus(invalid<Partial<StatusDisplay>>(value))).toEqual(createStatus());
     });
   });
 

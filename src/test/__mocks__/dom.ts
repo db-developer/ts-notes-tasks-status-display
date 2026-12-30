@@ -7,6 +7,7 @@
  *//*
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
+ *  - #14 The color picker shows black for theme colors in other forms than rgb()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -46,4 +47,7 @@ export function installDomMethods(): void {
   Object.assign(Element.prototype, {
     addClass(this: Element, ...names: string[]) { this.classList.add(...names); }
   });
+
+  // jsdom cannot draw; a test that needs a color replaces this
+  Object.assign(HTMLCanvasElement.prototype, { getContext: () => null });
 }

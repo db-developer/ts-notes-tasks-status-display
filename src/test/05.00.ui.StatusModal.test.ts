@@ -9,6 +9,7 @@
  *  - #7 Code review before the first release
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
+ *  - #14 The color picker shows black for theme colors in other forms than rgb()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -312,6 +313,25 @@ describe("05.00.ui.StatusModal.test.ts", () => {
       choose(select(modal, name), "color-blue");
 
       expect(picker(modal).value).toBe("#000000");
+    });
+
+    it("shows a color of the theme that only the browser can convert (#14)", () => {
+      const { modal, saved } = openModal(createStatus({ status: "*" }));
+      const drawn: unknown[] = [];
+      const context = {
+        fillStyle: "",
+        fillRect(...area: number[]): void { drawn.push(this.fillStyle, area); },
+        getImageData: () => ({ data: Uint8ClampedArray.from([1, 2, 255, 128]) })
+      };
+      vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(invalid<null>(context));
+      computed("oklch(0.6 0.1 20)");
+
+      choose(select(modal, name), "color-blue");
+      expect(picker(modal).value).toBe("#0102ff");
+      expect(drawn).toEqual(["oklch(0.6 0.1 20)", [0, 0, 1, 1]]);
+
+      modal.closeEl.click();
+      expect(saved[0]).toMatchObject({ [field]: "color-blue" });
     });
 
     it("leaves no element behind when it reads the color of the theme (#8)", () => {

@@ -10,6 +10,7 @@
  *  Issues:
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
+ *  - #14 The color picker shows black for theme colors in other forms than rgb()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -38,8 +39,8 @@ export const FULLOPACITY = 100;
 
 // The form of a color of the color picker, in lower or upper case.
 const HEXCOLOR = /^#[0-9a-f]{6}$/i;
-// The form in which a browser returns a computed color.
-const RGBCOLOR = /^rgb\((\d+), (\d+), (\d+)\)$/;
+// The form in which a browser returns most computed colors, with or without transparency.
+const RGBCOLOR = /^rgba?\((\d+), (\d+), (\d+)(?:, [\d.]+)?\)$/;
 // The highest value of the red, green or blue part of a color.
 const MAXCOLOR = 255;
 
@@ -124,13 +125,14 @@ export function toHexByte(value: number): string {
 }
 
 /**
- *  Converts a color as a browser computes it to a hash value.
+ *  Converts a color as a browser computes it to a hash value. Its transparency
+ *  is left out, because a color picker cannot show it.
  *
  *  @param text - The computed color, e.g. `rgb(251, 70, 76)`.
  *
  *  @returns The hash value, or `null` if the text has another form.
  *
- *  @issues #8
+ *  @issues #8, #14
  */
 export function rgbToHex(text: string): HexColor | null {
   const parts = (RGBCOLOR.exec(text) ?? []).slice(1).map(Number);

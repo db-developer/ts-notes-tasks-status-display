@@ -10,6 +10,7 @@
  *  Issues:
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
+ *  - #14 The color picker shows black for theme colors in other forms than rgb()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -218,7 +219,7 @@ export class ColorField {
    *
    *  @returns The hash value, black if the theme defines no color.
    *
-   *  @issues #8
+   *  @issues #8, #14
    */
   private themeColor(): HexColor {
     const css   = cssColor(this.color, FULLOPACITY) ?? this.options.defaultcolor;
@@ -226,6 +227,26 @@ export class ColorField {
     const color = this.container.win.getComputedStyle(probe).color;
     probe.remove();
 
-    return rgbToHex(color) ?? BLACK;
+    return rgbToHex(color) ?? rgbToHex(this.drawColor(color)) ?? BLACK;
+  }
+
+  /**
+   *  Converts a color such as `oklch(0.6 0.1 20)` by drawing a single pixel with it.
+   *
+   *  @param color - The color as the browser computes it.
+   *
+   *  @returns The color of the pixel as `rgb(1, 2, 3)`, or an empty text if the
+   *           browser cannot draw.
+   *
+   *  @issues #14
+   */
+  private drawColor(color: string): string {
+    const context = this.container.win.document.createElement("canvas").getContext("2d");
+    if (!context) return "";
+
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+
+    return `rgb(${Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3).join(", ")})`;
   }
 }

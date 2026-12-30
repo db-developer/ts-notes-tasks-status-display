@@ -7,6 +7,7 @@
  *  Issues:
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
+ *  - #14 The color picker shows black for theme colors in other forms than rgb()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -81,6 +82,10 @@ describe("01.10.settings.color.test.ts", () => {
 
   describe("Testing function 'rgbToHex'", () => {
     it.each([["rgb(251, 70, 76)", "#fb464c"], ["rgb(0, 0, 0)", "#000000"]])("turns '%s' into '%s' (#8)", (value, expected) => {
+      expect(rgbToHex(value)).toBe(expected);
+    });
+
+    it.each([["rgba(1, 2, 3, 0.5)", "#010203"], ["rgba(251, 70, 76, 0)", "#fb464c"]])("leaves the transparency of '%s' out: '%s' (#14)", (value, expected) => {
       expect(rgbToHex(value)).toBe(expected);
     });
 
