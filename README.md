@@ -22,8 +22,6 @@ look alike. This plugin is an add-on for Tasks. It lets you choose a symbol,
 a color and a border for every status, so that you can tell them apart at a
 glance.
 
-> **Note:** This plugin is under development and not yet released.
-
 ## Features
 
 - **A table of statuses that you can extend:** you decide which statuses it
@@ -45,8 +43,6 @@ glance.
 - The [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) plugin
 
 ### Installation
-
-As soon as the first version is released:
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the
    [latest release](https://github.com/db-developer/ts-notes-tasks-status-display/releases).
