@@ -18,45 +18,26 @@ note.
 
 ## Current state
 
-- No version is released yet. The first one, 0.1.0, is implemented.
-- A table in the settings defines the display of each status. The plugin
-  generates the CSS from it and applies it to all windows of Obsidian.
+- A table in the settings defines the display of each status: symbol,
+  strike-through, color and border. The plugin generates the CSS from it and
+  applies it to all windows of Obsidian.
+- Colors are selected from the theme or with a color picker, sizes have a unit
+  from a list.
+- The settings page is available in English and German. On phones and tablets,
+  its dialog has a button to discard changes.
 - The code has been reviewed by the developer.
 
 ## Planned releases
+
+None yet.
 
 The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
-| Version | Kind | Topic | State |
-| --- | --- | --- | --- |
-| 0.1.0 | minor | First release | implemented, not released |
-
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
-📦 implemented, waiting for the release
-
 <!-- volatile end -->
-
-### 0.1.0: First release
-
-- 📦 **Configurable display of task statuses.** Symbol, strike-through, color
-  and border of each status, in Live Preview, in the reading view and in
-  pop-out windows ([#1](https://github.com/db-developer/ts-notes-tasks-status-display/issues/1)).
-- 📦 **No CSS to write.** The rules are generated from the settings and apply
-  at once ([#3](https://github.com/db-developer/ts-notes-tasks-status-display/issues/3)).
-- 📦 **A table that can be extended.** Statuses are added, edited and removed
-  on the settings page, in English and German
-  ([#4](https://github.com/db-developer/ts-notes-tasks-status-display/issues/4)).
-- 📦 **Colors and units to select.** A color picker, an opacity for each color
-  and a list of units replace typed values
-  ([#8](https://github.com/db-developer/ts-notes-tasks-status-display/issues/8)).
-- 📦 **Colors of the theme.** They have names that are easy to read, and they
-  change with the theme
-  ([#9](https://github.com/db-developer/ts-notes-tasks-status-display/issues/9)).
-- 📦 **A button to discard changes on phones and tablets.** They usually have no
-  Escape key ([#15](https://github.com/db-developer/ts-notes-tasks-status-display/issues/15)).
 
 ## Known limits
 
