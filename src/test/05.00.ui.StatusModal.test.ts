@@ -12,6 +12,7 @@
  *  - #14 The color picker shows black for theme colors in other forms than rgb()
  *  - #15 Discard changes in the status dialog on mobile devices
  *  - #16 The status dialog leaves a listener at its window
+ *  - #27 Create the canvas of the color field with createEl()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -335,6 +336,17 @@ describe("05.00.ui.StatusModal.test.ts", () => {
 
       modal.closeEl.click();
       expect(saved[0]).toMatchObject({ [field]: "color-blue" });
+    });
+
+    it("draws on a canvas from the helper of Obsidian, which is no longer in the dialog then (#27)", () => {
+      const { modal } = openModal(createStatus());
+      const createEl  = vi.spyOn(Node.prototype, "createEl");
+      computed("oklch(0.6 0.1 20)");
+
+      choose(select(modal, name), "color-blue");
+
+      expect(createEl).toHaveBeenCalledWith("canvas");
+      expect(modal.contentEl.querySelector("canvas")).toBeNull();
     });
 
     it("leaves no element behind when it reads the color of the theme (#8)", () => {
