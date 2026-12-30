@@ -10,6 +10,7 @@
  *  - #2 Set up build, tests and CI
  *  - #3 Generate the CSS from the settings
  *  - #4 Settings page with an extensible table of statuses
+ *  - #11 Statuses are not displayed after a start of Obsidian
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -34,6 +35,7 @@ import type { StatusDisplaySettings              } from "../settings";
  */
 export class StatusDisplayPlugin extends AbstractObsidianPluginWithSettings<StatusDisplaySettings> {
   private readonly stylesheets = new StyleSheets();
+  private isunloaded = false;
 
   /**
    *  Creates the plugin and sets the language of its texts.
@@ -64,17 +66,17 @@ export class StatusDisplayPlugin extends AbstractObsidianPluginWithSettings<Stat
    *
    *  @returns A promise that is fulfilled when the plugin is ready.
    *
-   *  @issues #4
+   *  @issues #4, #11
    */
   override async onload(): Promise<void> {
     await this.loadSettings();
     this.applySettings();
 
-    // windows that are open already, e.g. when the plugin is switched on
-    this.app.workspace.iterateAllLeaves(leaf => { this.stylesheets.attach(leaf.view.containerEl.ownerDocument); });
-
     this.registerEvent(this.app.workspace.on("window-open",  win => { this.stylesheets.attach(win.doc); }));
     this.registerEvent(this.app.workspace.on("window-close", win => { this.stylesheets.detach(win.doc); }));
+
+    // during the start of Obsidian there are no tabs yet, and so no windows to find
+    this.app.workspace.onLayoutReady(() => { this.attachToOpenWindows(); });
 
     this.addSettingTab(new StatusDisplaySettingTab(this.app, this, doc => { this.stylesheets.attach(doc); }));
   }
@@ -82,9 +84,10 @@ export class StatusDisplayPlugin extends AbstractObsidianPluginWithSettings<Stat
   /**
    *  Removes the CSS from all windows.
    *
-   *  @issues #4
+   *  @issues #4, #11
    */
   override onunload(): void {
+    this.isunloaded = true;
     this.stylesheets.detachAll();
   }
 
@@ -110,6 +113,18 @@ export class StatusDisplayPlugin extends AbstractObsidianPluginWithSettings<Stat
   override async onExternalSettingsChange(): Promise<void> {
     await super.onExternalSettingsChange();
     this.applySettings();
+  }
+
+  /**
+   *  Displays the statuses in all windows that are open already. Obsidian calls
+   *  this also if the plugin was switched off in the meantime.
+   *
+   *  @issues #11
+   */
+  private attachToOpenWindows(): void {
+    if (this.isunloaded) return;
+
+    this.app.workspace.iterateAllLeaves(leaf => { this.stylesheets.attach(leaf.view.containerEl.ownerDocument); });
   }
 
   /**

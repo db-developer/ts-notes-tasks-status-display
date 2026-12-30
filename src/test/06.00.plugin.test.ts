@@ -6,6 +6,7 @@
  *//*
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
+ *  - #11 Statuses are not displayed after a start of Obsidian
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -18,6 +19,7 @@
 import { App,
          PluginManifest          } from "obsidian";
 import { StatusDisplayPlugin     } from "../lib/plugin";
+import { createStatus            } from "../lib/settings";
 import { StatusDisplaySettingTab } from "../lib/ui";
 import { defined,
          invalid                 } from "./helpers";
@@ -97,6 +99,57 @@ describe("06.00.plugin.test.ts", () => {
       expect([main, popout].map(doc => texts(doc).length)).toEqual([1, 1]);
       expect(texts(main)[0]).toContain("content: \"❌\"");
       expect(invalid<{ tabs: unknown[] }>(plugin).tabs[0]).toBeInstanceOf(StatusDisplaySettingTab);
+    });
+
+    it("adds its CSS once to every window when Obsidian has started (#11)", async () => {
+      const { plugin, main, popout, fire, finish } = setup(null, false);
+
+      await plugin.onload();
+      expect([main, popout].map(doc => texts(doc).length)).toEqual([0, 0]);
+
+      // Obsidian restores a pop-out window of the last session
+      fire("window-open", popout);
+      finish();
+
+      expect([main, popout].map(doc => texts(doc).length)).toEqual([1, 1]);
+      expect(texts(main)[0]).toContain("content: \"❌\"");
+    });
+
+    it("adds no CSS if it is unloaded before Obsidian has started (#11)", async () => {
+      const { plugin, main, popout, finish } = setup(null, false);
+      await plugin.onload();
+
+      plugin.onunload();
+      finish();
+
+      expect([main, popout].map(texts)).toEqual([[], []]);
+    });
+
+    it("keeps all windows up to date until it is unloaded (#11)", async () => {
+      const { plugin, main, fire } = setup({ statuses: [createStatus({ status: "*", symbol: "A" })] }), doc = fakeDocument();
+      const symbols = (): string[][] => [main, doc].map(win => texts(win).map(text => /content: "(.)"/.exec(text)?.[1] ?? "none"));
+
+      await plugin.onload();
+      fire("window-open", doc);
+      expect(symbols()).toEqual([["A"], ["A"]]);
+
+      plugin.settings.statuses = [createStatus({ status: "*", symbol: "B" })];
+      await plugin.saveSettings();
+      expect(symbols()).toEqual([["B"], ["B"]]);
+
+      invalid<{ data: unknown }>(plugin).data = { statuses: [createStatus({ status: "*", symbol: "C" })] };
+      await plugin.onExternalSettingsChange();
+      expect(symbols()).toEqual([["C"], ["C"]]);
+
+      fire("window-close", doc);
+      expect(symbols()).toEqual([["C"], []]);
+
+      plugin.settings.statuses = [createStatus({ status: "*", symbol: "D" })];
+      await plugin.saveSettings();
+      expect(symbols()).toEqual([["D"], []]);
+
+      plugin.onunload();
+      expect(symbols()).toEqual([[], []]);
     });
 
     it("uses the saved settings", async () => {
