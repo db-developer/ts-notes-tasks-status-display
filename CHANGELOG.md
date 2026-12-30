@@ -30,6 +30,12 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [0.1.2] - \<date\>
+
+### Added
+
+- The files of a release carry an artifact attestation, so that users can verify that they were built from this repository (#25)
+
 ## [0.1.1] - 2026-12-30
 
 ### Fixed
