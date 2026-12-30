@@ -11,6 +11,7 @@
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
  *  - #14 The color picker shows black for theme colors in other forms than rgb()
+ *  - #27 Create the canvas of the color field with createEl()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -238,10 +239,13 @@ export class ColorField {
    *  @returns The color of the pixel as `rgb(1, 2, 3)`, or an empty text if the
    *           browser cannot draw.
    *
-   *  @issues #14
+   *  @issues #14, #27
    */
   private drawColor(color: string): string {
-    const context = this.container.win.document.createElement("canvas").getContext("2d");
+    const canvas  = this.container.createEl("canvas");
+    const context = canvas.getContext("2d");
+    canvas.remove();
+
     if (!context) return "";
 
     context.fillStyle = color;
