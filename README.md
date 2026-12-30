@@ -175,6 +175,7 @@ Good to know:
 - [Changelog](CHANGELOG.md): version history and release notes
 - [Design decisions](docs/design-decisions.md): why the plugin is built the
   way it is
+- [Roadmap](docs/roadmap.md): goal, planned releases, known limits and ideas
 - [AI report](AI.md): about AI-assisted development in this repository
 - [License](LICENSE): full license text
 
