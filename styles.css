@@ -60,10 +60,27 @@
 }
 
 /* dialog for one status */
-.status-display-problems {
-  color: var(--text-error);
+.status-display-field {
+  flex-wrap: wrap;
 }
 
-.status-display-problems:empty {
+/* the description takes the rest of the line, the control stays next to it */
+body:not(.is-phone) .status-display-field .setting-item-info {
+  flex: 1 1 0;
+}
+
+body:not(.is-phone) .status-display-field .setting-item-control {
+  flex: 0 0 auto;
+}
+
+/* a line of its own, below both columns */
+.status-display-problem {
+  flex: 1 0 100%;
+  margin-top: var(--size-4-2);
+  color: var(--text-error);
+  font-size: var(--font-ui-smaller);
+}
+
+.status-display-problem:empty {
   display: none;
 }

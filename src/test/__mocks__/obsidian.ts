@@ -38,14 +38,24 @@ export class PluginSettingTab {
   constructor(public app: unknown, public plugin: unknown) {}
 }
 
+/** Closes like the dialog of Obsidian: with its button, a click next to it, and Escape. */
 export class Modal {
-  titleEl   = document.createElement("div");
-  contentEl = document.createElement("div");
-  isOpen    = false;
+  containerEl = document.createElement("div");
+  bgEl        = this.containerEl.appendChild(document.createElement("div"));
+  modalEl     = this.containerEl.appendChild(document.createElement("div"));
+  closeEl     = this.modalEl.appendChild(document.createElement("div"));
+  titleEl     = this.modalEl.appendChild(document.createElement("div"));
+  contentEl   = this.modalEl.appendChild(document.createElement("div"));
+  isOpen      = false;
   static last: Modal | null = null;
-  constructor(public app: unknown) {}
-  open(): void { this.isOpen = true; Modal.last = this; this.onOpen(); }
-  close(): void { this.isOpen = false; this.onClose(); }
+  constructor(public app: unknown) {
+    this.closeEl.addEventListener("click", () => this.close());
+    this.bgEl.addEventListener("click", () => this.close());
+    this.containerEl.addEventListener("keydown", event => { if (event.key === "Escape") this.onEscapeKey(event); });
+  }
+  open(): void { this.isOpen = true; Modal.last = this; document.body.appendChild(this.containerEl); this.onOpen(); }
+  close(): void { this.isOpen = false; this.containerEl.remove(); this.onClose(); }
+  onEscapeKey(event: KeyboardEvent): void { if (!event.defaultPrevented) this.close(); }
   onOpen(): void { /* overridden */ }
   onClose(): void { /* overridden */ }
   setTitle(title: string): this { this.titleEl.textContent = title; return this; }

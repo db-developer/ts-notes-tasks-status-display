@@ -30,21 +30,24 @@ function isInvalid(value: string, convert: (value: string) => string | null): bo
   return value.trim() !== "" && convert(value) === null;
 }
 
+/** The problems of a row by the fields that have to be corrected. */
+export type StatusProblems = Partial<Record<keyof StatusDisplay, StatusProblem>>;
+
 /**
- * Returns the problems of the row, none if it can be saved.
+ * Returns the problems of the row, an empty object if it can be saved.
  *
  * @param others  the status characters of all other rows
  * @throws {TypeError} if a parameter is missing
  */
-export function checkStatus(display: StatusDisplay, others: string[]): StatusProblem[] {
+export function checkStatus(display: StatusDisplay, others: string[]): StatusProblems {
   if (!display)               throw new TypeError(`checkStatus: expected a status, got ${String(display)}`);
   if (!Array.isArray(others)) throw new TypeError(`checkStatus: expected the other characters, got ${String(others)}`);
-  const problems: StatusProblem[] = [];
-  if (!isStatusCharacter(display.status))         problems.push("problem.status.character");
-  else if (others.includes(display.status))       problems.push("problem.status.duplicate");
-  if (isInvalid(display.color, cssColor))         problems.push("problem.color");
-  if (isInvalid(display.borderWidth, cssSize))    problems.push("problem.border.width");
-  if (isInvalid(display.borderColor, cssColor))   problems.push("problem.border.color");
-  if (isInvalid(display.borderRadius, cssRadius)) problems.push("problem.border.radius");
+  const problems: StatusProblems = {};
+  if (!isStatusCharacter(display.status))         problems.status       = "problem.status.character";
+  else if (others.includes(display.status))       problems.status       = "problem.status.duplicate";
+  if (isInvalid(display.color, cssColor))         problems.color        = "problem.color";
+  if (isInvalid(display.borderWidth, cssSize))    problems.borderWidth  = "problem.border.width";
+  if (isInvalid(display.borderColor, cssColor))   problems.borderColor  = "problem.border.color";
+  if (isInvalid(display.borderRadius, cssRadius)) problems.borderRadius = "problem.border.radius";
   return problems;
 }

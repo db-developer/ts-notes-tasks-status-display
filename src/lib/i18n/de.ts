@@ -15,7 +15,6 @@ import type { TextKeys     } from "./types";
 
 export const de: I18NResource<TextKeys> = {
   "button.add":               "Status hinzufügen",
-  "button.save":              "Speichern",
   "button.edit":              "Bearbeiten",
   "button.remove":            "Entfernen",
   "error.save":               "Die Einstellungen konnten nicht gespeichert werden.",
@@ -28,6 +27,7 @@ export const de: I18NResource<TextKeys> = {
   "done.date.name":           "Erledigt-Datum mit Häkchen anzeigen",
   "done.date.desc":           "Zeigt ✔️ statt des Symbols, das Tasks vor dem Erledigt-Datum speichert.",
   "modal.title":              "Anzeige des Status",
+  "modal.hint":               "Schließen speichert den Status, Esc verwirft die Änderungen.",
   "field.status.name":        "Statuszeichen",
   "field.status.desc":        "Das Zeichen zwischen den Klammern, z. B. x für [x].",
   "field.name.name":          "Name",

@@ -28,8 +28,10 @@ export function installDomMethods(): void {
     createEl,
     createDiv(this: Node, info?: ElementInfo) { return createEl.call(this, "div", info); },
     createSpan(this: Node, info?: ElementInfo) { return createEl.call(this, "span", info); },
-    empty(this: Element) { this.replaceChildren(); }
+    empty(this: Element) { this.replaceChildren(); },
+    setText(this: Node, text: string) { this.textContent = text; }
   });
+  Object.defineProperty(Node.prototype, "win", { get: () => window });
   Object.assign(Element.prototype, {
     addClass(this: Element, ...names: string[]) { this.classList.add(...names); }
   });

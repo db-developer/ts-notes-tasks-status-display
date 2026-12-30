@@ -12,7 +12,6 @@
  */
 export const en = {
   "button.add":               "Add status",
-  "button.save":              "Save",
   "button.edit":              "Edit",
   "button.remove":            "Remove",
   "error.save":               "The settings could not be saved.",
@@ -25,6 +24,7 @@ export const en = {
   "done.date.name":           "Show the done date with a check mark",
   "done.date.desc":           "Shows ✔️ instead of the symbol that Tasks stores in front of the done date.",
   "modal.title":              "Status display",
+  "modal.hint":               "Closing saves the status, Esc discards the changes.",
   "field.status.name":        "Status character",
   "field.status.desc":        "The character between the brackets, e.g. x for [x].",
   "field.name.name":          "Name",

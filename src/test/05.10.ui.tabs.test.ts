@@ -39,11 +39,12 @@ function saveDialog(status: string): void {
   const input = defined(dialog().contentEl.querySelector("input"), "input");
   input.value = status;
   input.dispatchEvent(new Event("input"));
-  defined(dialog().contentEl.querySelector("button"), "save button").click();
+  dialog().close();
 }
 
 describe("05.10.ui.tabs.test.ts", () => {
   beforeEach(() => { notices.length = 0; });
+  afterEach(() => { document.body.replaceChildren(); });
 
   describe("Testing class 'StatusesSubTab'", () => {
     it("has a header", () => { expect(new StatusesSubTab().header).toBe("Statuses"); });
@@ -93,6 +94,14 @@ describe("05.10.ui.tabs.test.ts", () => {
       icon(rows(ctx)[2], "pencil").click();
       saveDialog("x");
       expect(ctx.settings.statuses.map(s => s.status)).toEqual([" ", "x", "-"]);
+    });
+    it("adds no row when the dialog is left with Escape", async () => {
+      const ctx = context();
+      new StatusesSubTab().render(ctx);
+      defined(ctx.containerEl.querySelector("button"), "add button").click();
+      dialog().contentEl.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+      await settled();
+      expect([ctx.settings.statuses.length, rows(ctx).length, ctx.saves]).toEqual([3, 3, 0]);
     });
     it("removes a row", async () => {
       const ctx = context();
