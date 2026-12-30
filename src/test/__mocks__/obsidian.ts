@@ -8,6 +8,7 @@
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
  *  - #8 Select colors and units in the status dialog instead of typing them
+ *  - #15 Discard changes in the status dialog on mobile devices
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -23,6 +24,9 @@ installDomMethods();
 
 // Every notice shown since the last reset.
 export const notices: string[] = [];
+
+// Where Obsidian runs; a test can replace the value.
+export const Platform = { get isMobile(): boolean { return false; } };
 
 export class Notice {
   constructor(message: string) { notices.push(message); }

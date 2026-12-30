@@ -10,6 +10,7 @@
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
  *  - #14 The color picker shows black for theme colors in other forms than rgb()
+ *  - #15 Discard changes in the status dialog on mobile devices
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -19,7 +20,8 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import      { App           } from "obsidian";
+import      { App,
+              Platform      } from "obsidian";
 import      { COLORNAMES,
               createStatus  } from "../lib/settings";
 import      { StatusModal   } from "../lib/ui/StatusModal";
@@ -484,6 +486,32 @@ describe("05.00.ui.StatusModal.test.ts", () => {
       const { modal } = openModal(createStatus({ status: "*" }));
       modal.closeEl.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 2 }));
       expect(modal.isOpen).toBe(false);
+    });
+
+    it("has no button on a computer (#15)", () => {
+      expect(openModal(createStatus()).modal.contentEl.querySelector("button")).toBeNull();
+    });
+
+    it.each([createStatus(), createStatus({ status: "*" }), createStatus({ status: "*", borderWidth: "a" })])("discards everything with a button on mobile devices (#15)", row => {
+      vi.spyOn(Platform, "isMobile", "get").mockReturnValue(true);
+      const { modal, saved } = openModal(row);
+      expect(modal.contentEl.querySelector("p")?.textContent).toBe("Closing saves the status, the button \"Discard\" at the end discards the changes.");
+
+      const button = defined(modal.contentEl.querySelector("button"), "button");
+      expect(button.textContent).toBe("Discard");
+
+      enter(control(modal, "Name"), "changed");
+      button.click();
+
+      expect([saved.length, modal.isOpen]).toEqual([0, false]);
+    });
+
+    it("cannot be swiped away on a phone with a problem, and shows it instead (#15)", () => {
+      const wrong = openModal(createStatus()).modal, right = openModal(createStatus({ status: "*" })).modal;
+
+      expect([wrong.canDismiss(), right.canDismiss()]).toEqual([false, true]);
+      expect([problems(wrong), problems(right)].map(found => Object.keys(found))).toEqual([["Status character"], []]);
+      expect([wrong.isOpen, right.isOpen]).toEqual([true, true]);
     });
 
     it("closes together with its window, and saves only a valid row", () => {

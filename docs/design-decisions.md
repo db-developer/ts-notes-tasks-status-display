@@ -338,14 +338,17 @@ before its display changes.
 
 **Decision:** Closing the dialog checks the values and saves them. If a value
 is not valid, the dialog stays open and shows the problem at its field. Escape
-discards the changes, also those of a new status.
+discards the changes, also those of a new status. Phones and tablets usually have
+no Escape key, so the dialog has a button "Discard" there, and only there.
 
 **Reason:** The settings of Obsidian have no save button either.
 
 **Consequences:** Obsidian offers no documented way to tell Escape from the
 close button. The dialog uses the method `onEscapeKey`, which Obsidian calls,
 but does not document. If a future version no longer calls it, Escape works
-like the close button.
+like the close button. The same applies to `canDismiss`: with it, the dialog
+refuses to be swiped away on a phone as long as a value is not valid. Without
+it, the swipe would move the open dialog out of the screen.
 
 ### The types of Obsidian are older than its lowest supported version
 

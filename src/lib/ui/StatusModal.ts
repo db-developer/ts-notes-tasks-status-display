@@ -4,7 +4,8 @@
  *  Dialog for one row of the table.
  *
  *  The dialog shows and changes only a copy of the row. Closing it checks the
- *  copy (`checkStatus`) and hands it over if it is valid. Escape discards it.
+ *  copy (`checkStatus`) and hands it over if it is valid. Escape discards it, and
+ *  on mobile devices, which have no such key, a button.
  *
  *  @module ts-notes-tasks-status-display/ui/StatusModal
  *
@@ -13,6 +14,7 @@
  *  - #4 Settings page with an extensible table of statuses
  *  - #7 Code review before the first release
  *  - #8 Select colors and units in the status dialog instead of typing them
+ *  - #15 Discard changes in the status dialog on mobile devices
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -24,6 +26,7 @@
  */
 import      { App,
               Modal,
+              Platform,
               Setting         } from "obsidian";
 import      { I18N            } from "../i18n";
 import      { BORDERUNITS,
@@ -74,11 +77,11 @@ export class StatusModal extends Modal {
   /**
    *  Builds the fields of the dialog. Obsidian calls this when the dialog opens.
    *
-   *  @issues #4, #8
+   *  @issues #4, #8, #15
    */
   override onOpen(): void {
     this.setTitle(I18N("modal.title"));
-    this.contentEl.createEl("p", { cls: "setting-item-description", text: I18N("modal.hint") });
+    this.contentEl.createEl("p", { cls: "setting-item-description", text: I18N(Platform.isMobile ? "modal.hint.mobile" : "modal.hint") });
 
     this.addCharacterField("status", I18N("field.status.name"), I18N("field.status.desc"));
     this.addTextField("name",        I18N("field.name.name"),   I18N("field.name.desc"));
@@ -115,6 +118,10 @@ export class StatusModal extends Modal {
 
     this.addSizeField("borderRadius", I18N("field.border.radius.name"), I18N("field.border.radius.desc"), RADIUSUNITS);
 
+    if (Platform.isMobile) {
+      new Setting(this.contentEl).addButton(button => { button.setButtonText(I18N("button.discard")).onClick(() => { this.finish(); }); });
+    }
+
     // Obsidian closes the dialog together with its window; it must not stay open then
     this.containerEl.win.addEventListener("pagehide", () => { this.iswindowclosing = true; });
   }
@@ -138,7 +145,7 @@ export class StatusModal extends Modal {
   override close(): void {
     if (this.isdone) return;
 
-    const isvalid = Object.keys(checkStatus(this.draft, this.others)).length === 0;
+    const isvalid = this.isValid();
 
     if ((!isvalid) && (!this.iswindowclosing)) {
       this.showProblems();
@@ -147,6 +154,23 @@ export class StatusModal extends Modal {
 
     this.finish();
     if (isvalid) this.onSave(this.draft);
+  }
+
+  /**
+   *  Tells whether a swipe may close the dialog; with a problem, the dialog shows
+   *  it. Obsidian calls this method on phones before it moves the dialog out of
+   *  the screen, but does not document it: without the call, the dialog would
+   *  stay open there, where nobody can see it.
+   *
+   *  @returns `true` if the row can be saved.
+   *
+   *  @issues #15
+   */
+  canDismiss(): boolean {
+    if (this.isValid()) return true;
+
+    this.showProblems();
+    return false;
   }
 
   /**
@@ -162,6 +186,17 @@ export class StatusModal extends Modal {
 
     event.preventDefault();
     this.finish();
+  }
+
+  /**
+   *  Tells whether the row can be saved.
+   *
+   *  @returns `true` if no field has a problem.
+   *
+   *  @issues #15
+   */
+  private isValid(): boolean {
+    return Object.keys(checkStatus(this.draft, this.others)).length === 0;
   }
 
   /**

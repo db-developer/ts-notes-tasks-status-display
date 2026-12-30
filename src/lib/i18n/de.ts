@@ -10,6 +10,7 @@
  *  - #4 Settings page with an extensible table of statuses
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
+ *  - #15 Discard changes in the status dialog on mobile devices
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -28,6 +29,7 @@ import type { TextKeys     } from "./types";
 export const de: I18NResource<TextKeys> = {
   "button.add":                       "Status hinzufügen",
   "button.edit":                      "Bearbeiten",
+  "button.discard":                   "Verwerfen",
   "button.remove":                    "Entfernen",
   "error.save":                       "Die Einstellungen konnten nicht gespeichert werden.",
   "tab.statuses":                     "Status",
@@ -60,6 +62,7 @@ export const de: I18NResource<TextKeys> = {
   "color.background-modifier-border": "Rahmen: Normal",
   "modal.title":                      "Anzeige des Status",
   "modal.hint":                       "Schließen speichert den Status, Esc verwirft die Änderungen.",
+  "modal.hint.mobile":                "Schließen speichert den Status, der Knopf „Verwerfen“ am Ende verwirft die Änderungen.",
   "field.status.name":                "Statuszeichen",
   "field.status.desc":                "Das Zeichen zwischen den Klammern, z. B. x für [x].",
   "field.name.name":                  "Name",

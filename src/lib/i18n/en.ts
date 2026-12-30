@@ -10,6 +10,7 @@
  *  - #4 Settings page with an extensible table of statuses
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
+ *  - #15 Discard changes in the status dialog on mobile devices
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -26,6 +27,7 @@
 export const en = {
   "button.add":                       "Add status",
   "button.edit":                      "Edit",
+  "button.discard":                   "Discard",
   "button.remove":                    "Remove",
   "error.save":                       "The settings could not be saved.",
   "tab.statuses":                     "Statuses",
@@ -58,6 +60,7 @@ export const en = {
   "color.background-modifier-border": "border: normal",
   "modal.title":                      "Status display",
   "modal.hint":                       "Closing saves the status, Esc discards the changes.",
+  "modal.hint.mobile":                "Closing saves the status, the button \"Discard\" at the end discards the changes.",
   "field.status.name":                "Status character",
   "field.status.desc":                "The character between the brackets, e.g. x for [x].",
   "field.name.name":                  "Name",

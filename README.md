@@ -77,7 +77,8 @@ A row opens in a window of its own:
 
 - **Closing the window saves the status.** If a value is not valid, the
   window stays open and shows the problem at its field.
-- **Esc discards your changes.**
+- **Esc discards your changes.** On phones and tablets, the button **Discard**
+  at the end of the window does the same.
 
 ### Examples
 
