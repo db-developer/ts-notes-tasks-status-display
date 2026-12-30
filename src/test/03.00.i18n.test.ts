@@ -7,6 +7,7 @@
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
  *  - #9 Offer more colors of the theme, with translated names
+ *  - #29 Ask Obsidian for its language instead of reading the local storage
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -16,8 +17,10 @@
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { RESOURCES  } from "../lib/i18n";
-import { COLORNAMES } from "../lib/settings";
+import { I18N,
+         RESOURCES   } from "../lib/i18n";
+import { COLORNAMES  } from "../lib/settings";
+import { setLanguage } from "./__mocks__/obsidian";
 
 describe("03.00.i18n.test.ts", () => {
   describe("Testing the languages", () => {
@@ -35,6 +38,20 @@ describe("03.00.i18n.test.ts", () => {
 
     it("has the same keys in both languages", () => {
       expect(Object.keys(RESOURCES["de"] ?? {}).sort()).toEqual(Object.keys(RESOURCES["en"] ?? {}).sort());
+    });
+  });
+
+  describe("Testing the language of Obsidian", () => {
+    afterEach(() => { setLanguage(); });
+
+    it.each([
+      ["en",    "Remove"   ],
+      ["de",    "Entfernen"],
+      ["de-AT", "Entfernen"],
+      ["fr",    "Remove"   ]
+    ])("follows '%s' (#29)",(language, expected) => {
+      setLanguage(language);
+      expect(I18N("button.remove")).toBe(expected);
     });
   });
 });

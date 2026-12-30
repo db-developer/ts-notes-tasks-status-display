@@ -9,6 +9,7 @@
  *  - #4 Settings page with an extensible table of statuses
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #15 Discard changes in the status dialog on mobile devices
+ *  - #29 Ask Obsidian for its language instead of reading the local storage
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -27,6 +28,16 @@ export const notices: string[] = [];
 
 // Where Obsidian runs; a test can replace the value.
 export const Platform = { get isMobile(): boolean { return false; } };
+
+// The language of Obsidian; a test can replace the value.
+let language = "en";
+
+export function getLanguage(): string { return language; }
+
+/**
+ *  Sets the language `getLanguage` returns; without a value, English again.
+ */
+export function setLanguage(value = "en"): void { language = value; }
 
 export class Notice {
   constructor(message: string) { notices.push(message); }

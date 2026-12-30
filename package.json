@@ -47,7 +47,7 @@
     "load-grunt-tasks": "^5.1.0",
     "obsidian": "1.14.4",
     "rollup": "^4.68.8",
-    "ts-obsidian-i18n": "^1.0.2",
+    "ts-obsidian-i18n": "^2.0.0",
     "ts-obsidian-plugin": "^1.1.1",
     "ts-obsidian-ui-settings": "^1.1.1",
     "tslib": "^2.9.1",
