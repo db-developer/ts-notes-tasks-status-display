@@ -149,6 +149,10 @@ A row for `x` also applies to `[X]`, unless `X` has a row of its own.
 This option, too, only changes the display. Your note still contains the ✅,
 so Tasks finds the done date as before.
 
+In Live Preview, the option applies to the whole line of a task: a ✅ that you
+write into the text of the task is shown as ✔️ as well. In the reading view, only
+the done date changes.
+
 ## What This Plugin Does Not Do
 
 To avoid misunderstandings, this plugin intentionally does **not**:
