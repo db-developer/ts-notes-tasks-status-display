@@ -41,9 +41,14 @@
   white-space: pre;
 }
 
+/* the cell stays a table cell, otherwise its border does not line up */
 .status-display-table .status-display-buttons {
-  display: flex;
-  justify-content: flex-end;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.status-display-buttons .clickable-icon {
+  display: inline-flex;
 }
 
 .status-display-preview {
