@@ -21,4 +21,5 @@ import "./04.00.settings.check.test";
 import "./05.00.ui.StatusModal.test";
 import "./05.10.ui.tabs.test";
 import "./06.00.plugin.test";
+import "./07.00.readme.test";
 import "./90.00.main.test";
