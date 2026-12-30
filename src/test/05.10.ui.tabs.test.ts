@@ -127,10 +127,10 @@ describe("05.10.ui.tabs.test.ts", () => {
       const ctx = context();
       new DoneDateSubTab().render(ctx);
       const toggle = defined(ctx.containerEl.querySelector("input"), "toggle");
-      expect(toggle.checked).toBe(true);
+      expect(toggle.checked).toBe(false);
       toggle.click();
       await settled();
-      expect(ctx.settings.doneDateCheckMark).toBe(false);
+      expect(ctx.settings.doneDateCheckMark).toBe(true);
       expect(ctx.saves).toBe(1);
     });
   });

@@ -33,6 +33,6 @@ export function createDefaultSettings(): StatusDisplaySettings {
       createStatus({ status: "x", name: "Done",      symbol: "✔️", strikeThrough: true }),
       createStatus({ status: "-", name: "Cancelled", symbol: "❌", strikeThrough: true })
     ],
-    doneDateCheckMark: true
+    doneDateCheckMark: false
   };
 }

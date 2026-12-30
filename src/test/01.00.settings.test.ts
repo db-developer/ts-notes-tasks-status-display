@@ -19,8 +19,8 @@ describe("01.00.settings.test.ts", () => {
       expect(createDefaultSettings().statuses.map(s => [s.status, s.symbol, s.strikeThrough]))
         .toEqual([[" ", "", false], ["x", "✔️", true], ["-", "❌", true]]);
     });
-    it("switches the check mark of the done date on", () => {
-      expect(createDefaultSettings().doneDateCheckMark).toBe(true);
+    it("leaves the done date as Tasks shows it", () => {
+      expect(createDefaultSettings().doneDateCheckMark).toBe(false);
     });
     it("returns a new object on every call, so that changes never reach the defaults", () => {
       const first = createDefaultSettings();
