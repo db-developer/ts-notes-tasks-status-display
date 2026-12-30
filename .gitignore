@@ -1,0 +1,20 @@
+# npm
+node_modules/
+
+# build results (coverage report goes to build/coverage)
+build/
+/main.js
+*.js.map
+
+# settings of the plugin, if the project folder is used as a plugin folder
+/data.json
+
+# temporary files of the tests
+/src/test/tmp/
+
+# Obsidian (project root is a vault)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# macOS
+.DS_Store
