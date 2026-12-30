@@ -8,6 +8,7 @@
  *//*
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
+ *  - #31 Build the settings page with getSettingDefinitions() instead of display()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -37,7 +38,7 @@ export class StatusDisplaySettingTab extends PluginSettingsTabWithSubTabs<Status
    *
    *  @param app - The app of Obsidian.
    *  @param plugin - The plugin the settings belong to.
-   *  @param onShow - Gets the document of the page whenever it is shown. Obsidian
+   *  @param onShow - Gets the document of the page whenever it is opened. Obsidian
    *    can show the settings in a window of their own, which is new every time and
    *    does not fire `window-open`.
    *
@@ -48,12 +49,9 @@ export class StatusDisplaySettingTab extends PluginSettingsTabWithSubTabs<Status
   }
 
   /**
-   *  Shows the page, after its document was reported to `onShow`.
+   *  Reports the document of the page to `onShow`, before the page is rendered.
    *
-   *  @issues #4
+   *  @issues #4, #31
    */
-  override display(): void {
-    this.onShow(this.containerEl.ownerDocument);
-    super.display();
-  }
+  protected override onOpen(): void { this.onShow(this.containerEl.ownerDocument); }
 }

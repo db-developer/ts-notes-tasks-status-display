@@ -1,6 +1,13 @@
 /* Status Display for Tasks: styles of the settings page. The display of the
  * tasks is not defined here, it is generated from the settings. */
 
+/* the settings page without the card that Obsidian draws under groups of settings */
+.plugin-settings-subtabs-group {
+  --setting-items-background: transparent;
+  --setting-items-border-width: 0;
+  --setting-items-padding-x: 0;
+}
+
 /* tabs of the settings page (ts-obsidian-ui-settings) */
 .plugin-settings-subtab-nav {
   display: flex;

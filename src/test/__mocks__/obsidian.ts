@@ -10,6 +10,7 @@
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #15 Discard changes in the status dialog on mobile devices
  *  - #29 Ask Obsidian for its language instead of reading the local storage
+ *  - #31 Build the settings page with getSettingDefinitions() instead of display()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -20,6 +21,7 @@
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { installDomMethods } from "./dom";
+import { invalid           } from "../helpers";
 
 installDomMethods();
 
@@ -313,4 +315,22 @@ export class Setting {
     callback(new ButtonComponent(this.settingEl));
     return this;
   }
+}
+
+// What `openPage` needs of a settings page.
+interface Page {
+  containerEl: HTMLElement;
+  getSettingDefinitions(): object[];
+}
+
+/**
+ *  Opens a settings page like Obsidian: a group with a row for every definition,
+ *  which renders its own content.
+ */
+export function openPage(page: Page): void {
+  const group = document.createElement("div");
+  const definitions = invalid<{ render(setting: Setting, group: HTMLElement): void }[]>(page.getSettingDefinitions());
+
+  page.containerEl.replaceChildren(group);
+  definitions.forEach(definition => { definition.render(new Setting(group), group); });
 }

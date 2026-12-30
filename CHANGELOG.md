@@ -35,6 +35,7 @@ This file records every change that affects users of the package, including chan
 ### Added
 
 - The files of a release carry an artifact attestation, so that users can verify that they were built from this repository (#25)
+- The search in the settings of Obsidian finds the plugin by the titles of its tabs (#31)
 
 ### Changed
 

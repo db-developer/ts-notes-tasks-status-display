@@ -7,6 +7,7 @@
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
  *  - #11 Statuses are not displayed after a start of Obsidian
+ *  - #31 Build the settings page with getSettingDefinitions() instead of display()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -21,6 +22,7 @@ import { App,
 import { StatusDisplayPlugin     } from "../lib/plugin";
 import { createStatus            } from "../lib/settings";
 import { StatusDisplaySettingTab } from "../lib/ui";
+import { openPage                } from "./__mocks__/obsidian";
 import { defined,
          invalid                 } from "./helpers";
 
@@ -71,7 +73,7 @@ function setup(data: unknown = null, isready = true): Obsidian {
     }
   });
 
-  const plugin = new StatusDisplayPlugin(app, invalid<PluginManifest>({}));
+  const plugin = new StatusDisplayPlugin(app, invalid<PluginManifest>({ name: "Status Display for Tasks" }));
   invalid<{ data: unknown }>(plugin).data = data;
 
   return {
@@ -206,7 +208,7 @@ describe("06.00.plugin.test.ts", () => {
       await plugin.onload();
 
       const tab = new StatusDisplaySettingTab(plugin.app, plugin, () => undefined);
-      tab.display();
+      openPage(tab);
 
       expect(Array.from(tab.containerEl.querySelectorAll(".plugin-settings-subtab-nav-tab-name"), el => el.textContent)).toEqual(["Statuses", "Done date"]);
       expect(tab.containerEl.querySelectorAll("tbody tr")).toHaveLength(3);
@@ -219,11 +221,37 @@ describe("06.00.plugin.test.ts", () => {
       const tab = defined(invalid<{ tabs: StatusDisplaySettingTab[] }>(plugin).tabs[0], "settings page");
       Object.defineProperty(tab.containerEl, "ownerDocument", { value: doc });
 
-      tab.display();
-      tab.display();
+      openPage(tab);
+      openPage(tab);
 
       expect(texts(doc)).toHaveLength(1);
       expect(texts(doc)[0]).toContain("content: \"❌\"");
+    });
+
+    it("reports its document whenever it is opened, but not when the tab changes (#31)", async () => {
+      const { plugin } = setup(), documents: Document[] = [], other = fakeDocument();
+      await plugin.onload();
+
+      const tab = new StatusDisplaySettingTab(plugin.app, plugin, doc => { documents.push(doc); });
+      expect(documents).toHaveLength(0);
+
+      openPage(tab);
+      defined(tab.containerEl.querySelectorAll<HTMLElement>(".plugin-settings-subtab-nav-tab")[1], "second tab").click();
+      expect(tab.containerEl.querySelector(".plugin-settings-subtab-nav-tab-active")?.textContent).toBe("Done date");
+      expect(documents).toHaveLength(1);
+
+      Object.defineProperty(tab.containerEl, "ownerDocument", { value: other });
+      openPage(tab);
+      expect(documents).toHaveLength(2);
+      expect(documents[0]).toBe(document);
+      expect(documents[1]).toBe(other);
+    });
+
+    it("is found by the search of Obsidian with the titles of its tabs (#31)", () => {
+      const { plugin } = setup();
+      const definitions = new StatusDisplaySettingTab(plugin.app, plugin, () => undefined).getSettingDefinitions();
+
+      expect(definitions).toMatchObject([{ name: "Status Display for Tasks", aliases: ["Statuses", "Done date"] }]);
     });
   });
 });
