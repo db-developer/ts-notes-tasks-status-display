@@ -22,7 +22,17 @@ import type { StatusDisplaySettings   } from "../settings";
 interface SubTabIds { statuses: true; doneDate: true }
 
 export class StatusDisplaySettingTab extends PluginSettingsTabWithSubTabs<StatusDisplaySettings, SubTabIds> {
-  constructor(app: App, plugin: Plugin & PluginWithSettings<StatusDisplaySettings>) {
+  /**
+   * @param onShow  gets the document of the page whenever it is shown. Obsidian
+   *                can show the settings in a window of their own, which is new
+   *                every time and does not fire `window-open`.
+   */
+  constructor(app: App, plugin: Plugin & PluginWithSettings<StatusDisplaySettings>, private readonly onShow: (doc: Document) => void) {
     super(app, plugin, { statuses: new StatusesSubTab(), doneDate: new DoneDateSubTab() }, "statuses");
+  }
+
+  override display(): void {
+    this.onShow(this.containerEl.ownerDocument);
+    super.display();
   }
 }

@@ -29,6 +29,7 @@ export class StyleSheets {
     if (this.sheets.has(doc)) return;
     const view = doc.defaultView;
     if (!view) throw new Error("StyleSheets.attach: the document has no window");
+    this.forgetClosed();
     const sheet = new view.CSSStyleSheet();
     sheet.replaceSync(this.css);
     doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, sheet];
@@ -52,5 +53,13 @@ export class StyleSheets {
   /** Removes the CSS from all documents. */
   detachAll(): void {
     Array.from(this.sheets.keys()).forEach(doc => this.detach(doc));
+  }
+
+  /**
+   * Drops the documents of closed windows. Not every window reports that it
+   * closes: the settings window of Obsidian does not.
+   */
+  private forgetClosed(): void {
+    Array.from(this.sheets.keys()).filter(doc => !doc.defaultView).forEach(doc => this.sheets.delete(doc));
   }
 }

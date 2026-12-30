@@ -92,10 +92,20 @@ describe("06.00.plugin.test.ts", () => {
     it("shows the tabs for the statuses and the done date", async () => {
       const { plugin } = setup();
       await plugin.onload();
-      const tab = new StatusDisplaySettingTab(plugin.app, plugin);
+      const tab = new StatusDisplaySettingTab(plugin.app, plugin, () => undefined);
       tab.display();
       expect(Array.from(tab.containerEl.querySelectorAll(".plugin-settings-subtab-nav-tab-name"), el => el.textContent)).toEqual(["Statuses", "Done date"]);
       expect(tab.containerEl.querySelectorAll("tbody tr")).toHaveLength(3);
+    });
+    it("adds the CSS to its window, which can be a window of its own", async () => {
+      const { plugin } = setup(), doc = fakeDocument();
+      await plugin.onload();
+      const tab = defined(invalid<{ tabs: StatusDisplaySettingTab[] }>(plugin).tabs[0], "settings page");
+      Object.defineProperty(tab.containerEl, "ownerDocument", { value: doc });
+      tab.display();
+      tab.display();
+      expect(texts(doc)).toHaveLength(1);
+      expect(texts(doc)[0]).toContain("content: \"❌\"");
     });
   });
 });

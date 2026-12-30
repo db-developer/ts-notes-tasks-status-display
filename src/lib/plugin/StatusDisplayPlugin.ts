@@ -42,7 +42,7 @@ export class StatusDisplayPlugin extends AbstractObsidianPluginWithSettings<Stat
     this.app.workspace.iterateAllLeaves(leaf => { this.styleSheets.attach(leaf.view.containerEl.ownerDocument); });
     this.registerEvent(this.app.workspace.on("window-open",  win => { this.styleSheets.attach(win.doc); }));
     this.registerEvent(this.app.workspace.on("window-close", win => { this.styleSheets.detach(win.doc); }));
-    this.addSettingTab(new StatusDisplaySettingTab(this.app, this));
+    this.addSettingTab(new StatusDisplaySettingTab(this.app, this, doc => { this.styleSheets.attach(doc); }));
   }
 
   override onunload(): void {

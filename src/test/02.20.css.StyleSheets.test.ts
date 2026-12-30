@@ -60,6 +60,15 @@ describe("02.20.css.StyleSheets.test.ts", () => {
       sheets.update("b");
       expect(docs.map(texts)).toEqual([["other", "b"], ["other", "b"]]);
     });
+    it("forgets documents whose window is closed", () => {
+      const closed = fakeDocument(), sheets = new StyleSheets();
+      sheets.update("a");
+      sheets.attach(closed);
+      Object.assign(closed, { defaultView: null });
+      sheets.attach(fakeDocument());
+      sheets.update("b");
+      expect(texts(closed)).toEqual(["other", "a"]);
+    });
     it("removes only its own sheet", () => {
       const docs = [fakeDocument(), fakeDocument()], sheets = new StyleSheets();
       docs.forEach(doc => sheets.attach(doc));
