@@ -11,4 +11,6 @@
  *  Licensed under the MIT license.
  */
 export type { StatusDisplay, StatusDisplaySettings } from "./types";
+export type { StatusProblem } from "./check";
+export { checkStatus } from "./check";
 export { createDefaultSettings, createStatus } from "./defaults";

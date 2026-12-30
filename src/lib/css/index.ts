@@ -12,4 +12,3 @@
  */
 export { generateCss } from "./generate";
 export { StyleSheets } from "./StyleSheets";
-export { cssColor, cssRadius, cssSize, isStatusCharacter } from "./values";
