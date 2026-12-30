@@ -1,0 +1,58 @@
+{
+  "name": "ts-notes-tasks-status-display",
+  "version": "0.1.0",
+  "description": "Obsidian plugin: define how each task status of the Tasks plugin is displayed",
+  "private": true,
+  "license": "MIT",
+  "author": "Dirk Brenckmann <db.developer@gmx.de>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/db-developer/ts-notes-tasks-status-display.git"
+  },
+  "homepage": "https://github.com/db-developer/ts-notes-tasks-status-display#readme",
+  "bugs": {
+    "url": "https://github.com/db-developer/ts-notes-tasks-status-display/issues"
+  },
+  "main": "main.js",
+  "scripts": {
+    "build": "grunt build",
+    "clean": "grunt clean",
+    "coverage": "vitest run --coverage --config .config/vitest/vitest.config.mts",
+    "deploy": "grunt deploy",
+    "lint": "eslint --config .config/eslint/eslint.config.mjs --max-warnings 0 .",
+    "lint:fix": "eslint --config .config/eslint/eslint.config.mjs --fix .",
+    "test": "vitest run --config .config/vitest/vitest.config.mts",
+    "typecheck": "tsc --project .config/tsc/tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.16.0",
+    "eslint-plugin-import-x": "^4.19.0",
+    "globals": "^17.15.0",
+    "grunt": "^1.6.1",
+    "grunt-call-rollup": "^3.0.3",
+    "grunt-contrib-clean": "^2.0.1",
+    "grunt-contrib-copy": "^1.0.0",
+    "grunt-mkdir": "^1.1.0",
+    "jsdom": "^31.0.1",
+    "load-grunt-config": "^4.0.1",
+    "load-grunt-tasks": "^5.1.0",
+    "obsidian": "1.14.4",
+    "rollup": "^4.68.8",
+    "ts-obsidian-i18n": "^1.0.2",
+    "ts-obsidian-plugin": "^1.1.1",
+    "ts-obsidian-ui-settings": "^1.1.1",
+    "tslib": "^2.9.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^4.1.12"
+  }
+}

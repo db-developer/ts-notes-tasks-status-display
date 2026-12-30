@@ -1,0 +1,42 @@
+# Changelog
+
+[\[BOTTOM\]](#010---date) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
+
+This file records every change that affects users of the package, including changes to what its documentation says. Changes to files that only concern the repository, updates of devDependencies and pure revisions of the documentation (typos, style, rewording) are not recorded. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with the deviations listed in [docs/design-decisions.md](docs/design-decisions.md); versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased] - \<date\>
+
+### Added
+
+- No additions yet
+
+### Changed
+
+- No changes yet
+
+### Deprecated
+
+- No deprecations yet
+
+### Removed
+
+- No removals yet
+
+### Fixed
+
+- No fixes yet
+
+### Security
+
+- No security fixes yet
+
+## [0.1.0] - \<date\>
+
+### Added
+
+- Configurable display of task statuses: a table in the settings defines symbol, strike-through, color and border of each status, in English and German (#1)
+- Option to show the done date of a task with ✔️ instead of ✅, off by default (#1)
+
+[\[TOP\]](#changelog) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
+
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-30 05:53" } -->

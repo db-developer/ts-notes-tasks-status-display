@@ -1,0 +1,86 @@
+/* Status Display for Tasks: styles of the settings page. The display of the
+ * tasks is not defined here, it is generated from the settings. */
+
+/* tabs of the settings page (ts-obsidian-ui-settings) */
+.plugin-settings-subtab-nav {
+  display: flex;
+}
+
+.plugin-settings-subtab-nav-tab {
+  cursor: pointer;
+  padding: var(--size-4-2) var(--size-4-4);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--input-radius) var(--input-radius) 0 0;
+}
+
+.plugin-settings-subtab-nav-tab-active {
+  background-color: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.plugin-settings-subtab-content {
+  border-top: 2px solid var(--interactive-accent);
+  padding-top: var(--size-4-3);
+}
+
+/* table of the statuses */
+.status-display-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.status-display-table th,
+.status-display-table td {
+  padding: var(--size-4-2);
+  border-bottom: 1px solid var(--background-modifier-border);
+  text-align: start;
+}
+
+.status-display-table code {
+  white-space: pre;
+}
+
+/* the cell stays a table cell, otherwise its border does not line up */
+.status-display-table .status-display-buttons {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.status-display-buttons .clickable-icon {
+  display: inline-flex;
+}
+
+.status-display-preview {
+  pointer-events: none;
+}
+
+.status-display-preview ul {
+  margin: 0;
+}
+
+/* dialog for one status */
+.status-display-field {
+  flex-wrap: wrap;
+}
+
+/* the description takes the rest of the line, the control stays next to it */
+body:not(.is-phone) .status-display-field .setting-item-info {
+  flex: 1 1 0;
+}
+
+body:not(.is-phone) .status-display-field .setting-item-control {
+  flex: 0 0 auto;
+}
+
+/* a line of its own, below both columns */
+.status-display-problem {
+  flex: 1 0 100%;
+  margin-top: var(--size-4-2);
+  color: var(--text-error);
+  font-size: var(--font-ui-smaller);
+}
+
+.status-display-problem:empty {
+  display: none;
+}
