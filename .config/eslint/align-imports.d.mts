@@ -6,6 +6,9 @@
  * import it with type checking.
  *
  *//*
+ *  Issues:
+ *  - #7 Code review before the first release
+ *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
  *
@@ -38,7 +41,7 @@ export interface Statement {
 /**
  * Returns the aligned text of a block of import statements: the `from`
  * column is aligned after the longest line, several names get one line
- * each.
+ * each. Next to `import type`, all braces and names stand in one column.
  */
 export declare function alignBlock(specs: ImportSpec[], eol: "\n" | "\r\n"): string;
 

@@ -6,13 +6,18 @@
  *  import statements on consecutive lines. Within a block, the `from`
  *  column is aligned after the longest line; default imports are padded by
  *  two spaces, so their names line up with named imports; several names
- *  get one line each, indented under the first name. Side-effect imports
+ *  get one line each, indented under the first name. If a block contains
+ *  `import type`, the other imports leave the space of `type` empty, so
+ *  that all braces and names stand in one column. Side-effect imports
  *  (`import "./x"`) end a block. A block that contains a form the rule does
  *  not support (namespace import, default and named import, alias, inline
  *  `type`, empty braces, import attributes, comments, a missing semicolon,
  *  other code on the same line) is left unchanged and not reported.
  *
  *//*
+ *  Issues:
+ *  - #7 Code review before the first release
+ *
  *  © 2025, db-developer.
  *  Licensed under the MIT license.
  *
@@ -25,15 +30,20 @@
 /** Line endings the aligned text may use. */
 const LINE_ENDINGS = [ "\n", "\r\n" ];
 
+/** The word that `import type` has in addition, with the space behind it. */
+const TYPE = "type ";
+
 /**
  * Returns the lines of a statement without the closing part (the padding,
  * `}` or two spaces, and the `from` clause).
  *
  * @param   {import("./align-imports.d.mts").ImportSpec} spec  the statement
+ * @param   {boolean} withType  whether the block contains `import type`
  * @returns {string[]}  the lines of the statement
+ * @issues  #7
  */
-function statementLines( spec ) {
-  const head = `import ${ spec.typeOnly ? "type " : "" }`;
+function statementLines( spec, withType ) {
+  const head = "import " + ( spec.typeOnly ? TYPE : withType ? " ".repeat( TYPE.length ) : "" );
   if ( spec.kind === "default" ) return [ `${ head }  ${ spec.names[ 0 ] }` ];
   const indent = " ".repeat( head.length + 2 );
   return spec.names.map(( name, i ) =>
@@ -48,6 +58,7 @@ function statementLines( spec ) {
  * @returns {string}    the aligned text, without a line ending after the last statement
  * @throws  {TypeError} if specs is no array or eol is no supported line ending
  * @throws  {Error}     if specs is empty
+ * @issues  #7
  */
 export function alignBlock( specs, eol ) {
   if ( !Array.isArray( specs )) {
@@ -57,7 +68,8 @@ export function alignBlock( specs, eol ) {
     throw new TypeError( `alignBlock: eol must be "\\n" or "\\r\\n", got ${ JSON.stringify( eol ) ?? "undefined" }` );
   }
   if ( specs.length === 0 ) throw new Error( "alignBlock: a block needs at least one import" );
-  const bodies = specs.map( statementLines );
+  const withType = specs.some( spec => spec.typeOnly );
+  const bodies = specs.map( spec => statementLines( spec, withType ));
   const column = Math.max( ...bodies.map( body => body[ body.length - 1 ].length ));
   return bodies.map(( body, i ) => {
     const closing = specs[ i ].kind === "default" ? "  " : " }";

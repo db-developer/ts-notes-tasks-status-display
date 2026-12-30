@@ -304,17 +304,20 @@ shown, and sheets of closed windows are dropped when the next one is attached.
 
 ### Values that become CSS are recognized, not cleaned
 
-**Context:** The settings contain free text for colors and sizes, and
+**Context:** Colors, opacities and sizes of the settings become CSS, and
 `data.json` can be edited by hand.
 
-**Decision:** A color or size becomes part of the CSS only if it has one of
-the documented forms. Everything else is left out. Status characters and
+**Decision:** The dialog offers only values that are permitted: colors are
+selected, sizes are whole numbers with a unit from a list. The CSS is generated
+from exactly these forms. Everything else is left out. Status characters and
 symbols are escaped as CSS strings.
 
 **Reason:** A list of permitted forms is short and complete. A list of
 dangerous characters never is.
 
-**Consequences:** Some valid CSS is rejected, e.g. `rgb(255 0 0)`.
+**Consequences:** Some valid CSS is left out if it is written into `data.json`,
+e.g. `tomato` or `1.5px`. The colors of Obsidian are stored by their names and
+become CSS variables, so that they follow the theme.
 
 ### The statuses have a table of their own
 

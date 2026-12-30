@@ -1,36 +1,57 @@
 /**
- * The settings page of the plugin.
- *
- *//*
  *  src/lib/ui/StatusDisplaySettingTab.ts: ts-notes-tasks-status-display
  *
+ *  The settings page of the plugin.
+ *
+ *  @module ts-notes-tasks-status-display/ui/StatusDisplaySettingTab
+ *
+ *//*
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
-import { App,
-         Plugin                       } from "obsidian";
-import { PluginSettingsTabWithSubTabs } from "ts-obsidian-ui-settings";
-import type { PluginWithSettings      } from "ts-obsidian-plugin";
-import { DoneDateSubTab               } from "./DoneDateSubTab";
-import { StatusesSubTab               } from "./StatusesSubTab";
-import type { StatusDisplaySettings   } from "../settings";
+import      { App,
+              Plugin                       } from "obsidian";
+import      { PluginSettingsTabWithSubTabs } from "ts-obsidian-ui-settings";
+import type { PluginWithSettings           } from "ts-obsidian-plugin";
+import      { DoneDateSubTab               } from "./DoneDateSubTab";
+import      { StatusesSubTab               } from "./StatusesSubTab";
+import type { StatusDisplaySettings        } from "../settings";
 
-/** The tabs of the settings page. */
-interface SubTabIds { statuses: true; doneDate: true }
+// The tabs of the settings page.
+interface SubTabIds { statuses: true; donedate: true }
 
+/**
+ *  The settings page with one tab for the statuses and one for the done date.
+ */
 export class StatusDisplaySettingTab extends PluginSettingsTabWithSubTabs<StatusDisplaySettings, SubTabIds> {
   /**
-   * @param onShow  gets the document of the page whenever it is shown. Obsidian
-   *                can show the settings in a window of their own, which is new
-   *                every time and does not fire `window-open`.
+   *  Creates the settings page with its tabs.
+   *
+   *  @param app - The app of Obsidian.
+   *  @param plugin - The plugin the settings belong to.
+   *  @param onShow - Gets the document of the page whenever it is shown. Obsidian
+   *    can show the settings in a window of their own, which is new every time and
+   *    does not fire `window-open`.
+   *
+   *  @issues #4
    */
   constructor(app: App, plugin: Plugin & PluginWithSettings<StatusDisplaySettings>, private readonly onShow: (doc: Document) => void) {
-    super(app, plugin, { statuses: new StatusesSubTab(), doneDate: new DoneDateSubTab() }, "statuses");
+    super(app, plugin, { statuses: new StatusesSubTab(), donedate: new DoneDateSubTab() }, "statuses");
   }
 
+  /**
+   *  Shows the page, after its document was reported to `onShow`.
+   *
+   *  @issues #4
+   */
   override display(): void {
     this.onShow(this.containerEl.ownerDocument);
     super.display();

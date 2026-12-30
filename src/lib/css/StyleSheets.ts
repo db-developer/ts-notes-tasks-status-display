@@ -1,63 +1,98 @@
 /**
- * Attaches generated CSS to documents, without `<style>` elements.
- *
- *//*
  *  src/lib/css/StyleSheets.ts: ts-notes-tasks-status-display
  *
+ *  Attaches generated CSS to documents, without `<style>` elements.
+ *
+ *  @module ts-notes-tasks-status-display/css/StyleSheets
+ *
+ *//*
  *  Issues:
  *  - #3 Generate the CSS from the settings
+ *  - #4 Settings page with an extensible table of statuses
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+
 /**
- * One constructed style sheet per document. A constructed sheet belongs to the
- * document of its window, so every pop-out window needs a sheet of its own.
+ *  One constructed style sheet per document. A constructed sheet belongs to the
+ *  document of its window, so every pop-out window needs a sheet of its own.
  */
 export class StyleSheets {
   private readonly sheets = new Map<Document, CSSStyleSheet>();
   private css = "";
 
   /**
-   * Adds the current CSS to the document, unless it is there already.
+   *  Adds the current CSS to the document, unless it is there already.
    *
-   * @throws {TypeError} if there is no document
-   * @throws {Error}     if the document has no window
+   *  @param doc - The document of a window.
+   *
+   *  @throws TypeError if there is no document.
+   *  @throws Error if the document has no window.
+   *
+   *  @issues #3, #4
    */
   attach(doc: Document): void {
     if (!doc) throw new TypeError(`StyleSheets.attach: expected a document, got ${String(doc)}`);
     if (this.sheets.has(doc)) return;
+
     const view = doc.defaultView;
     if (!view) throw new Error("StyleSheets.attach: the document has no window");
+
     this.forgetClosed();
+
     const sheet = new view.CSSStyleSheet();
     sheet.replaceSync(this.css);
     doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, sheet];
     this.sheets.set(doc, sheet);
   }
 
-  /** Replaces the CSS in all documents. */
+  /**
+   *  Replaces the CSS in all documents, and for documents attached later.
+   *
+   *  @param css - The new CSS.
+   *
+   *  @issues #3
+   */
   update(css: string): void {
     this.css = css;
     this.sheets.forEach(sheet => sheet.replaceSync(css));
   }
 
-  /** Removes the CSS from the document; other style sheets stay. */
+  /**
+   *  Removes the CSS from the document; other style sheets stay.
+   *
+   *  @param doc - The document of a window; an unknown one is ignored.
+   *
+   *  @issues #3
+   */
   detach(doc: Document): void {
     const sheet = this.sheets.get(doc);
     if (!sheet) return;
+
     doc.adoptedStyleSheets = doc.adoptedStyleSheets.filter(other => other !== sheet);
     this.sheets.delete(doc);
   }
 
-  /** Removes the CSS from all documents. */
+  /**
+   *  Removes the CSS from all documents.
+   *
+   *  @issues #3
+   */
   detachAll(): void {
     Array.from(this.sheets.keys()).forEach(doc => this.detach(doc));
   }
 
   /**
-   * Drops the documents of closed windows. Not every window reports that it
-   * closes: the settings window of Obsidian does not.
+   *  Drops the documents of closed windows. Not every window reports that it
+   *  closes: the settings window of Obsidian does not.
+   *
+   *  @issues #4
    */
   private forgetClosed(): void {
     Array.from(this.sheets.keys()).filter(doc => !doc.defaultView).forEach(doc => this.sheets.delete(doc));

@@ -1,14 +1,19 @@
 /**
- * The plugin in the life cycle of Obsidian.
- *
- *//*
  *  src/test/06.00.plugin.test.ts: ts-notes-tasks-status-display
  *
+ *  The plugin in the life cycle of Obsidian.
+ *
+ *//*
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 import { App,
          PluginManifest          } from "obsidian";
@@ -17,25 +22,64 @@ import { StatusDisplaySettingTab } from "../lib/ui";
 import { defined,
          invalid                 } from "./helpers";
 
-class FakeSheet { text = ""; replaceSync(text: string): void { this.text = text; } }
+class FakeSheet {
+  text = "";
+
+  replaceSync(text: string): void { this.text = text; }
+}
+
 type Listener = (win: { doc: Document }) => void;
 
 const fakeDocument = (): Document => invalid<Document>({ defaultView: { CSSStyleSheet: FakeSheet }, adoptedStyleSheets: [] });
 const texts        = (doc: Document): string[] => doc.adoptedStyleSheets.map(sheet => invalid<FakeSheet>(sheet).text);
 
-function setup(data: unknown = null): { plugin: StatusDisplayPlugin; main: Document; popout: Document; fire: (name: string, doc: Document) => void } {
+// What a test gets to act like Obsidian.
+interface Obsidian {
+  plugin: StatusDisplayPlugin;
+  main:   Document;
+  popout: Document;
+  // Reports a window that opens or closes.
+  fire:   (name: string, doc: Document) => void;
+  // Finishes the start of Obsidian: only now the workspace has its tabs.
+  finish: () => void;
+}
+
+/**
+ *  Creates the plugin, either in a running Obsidian or, with `isready` set to
+ *  `false`, during its start: then the workspace has no tabs yet.
+ */
+function setup(data: unknown = null, isready = true): Obsidian {
   const listeners = new Map<string, Listener>(), main = fakeDocument(), popout = fakeDocument();
+  const waiting: (() => void)[] = [];
+  let documents = isready ? [main, main, popout] : [];
   const leaf = (doc: Document): unknown => ({ view: { containerEl: { ownerDocument: doc } } });
+
   const app = invalid<App>({
     vault: { getConfig: () => null },
     workspace: {
-      on: (name: string, listener: Listener) => { listeners.set(name, listener); return name; },
-      iterateAllLeaves: (callback: (leaf: unknown) => void) => { [main, main, popout].forEach(doc => callback(leaf(doc))); }
+      on: (name: string, listener: Listener) => {
+        listeners.set(name, listener);
+        return name;
+      },
+      iterateAllLeaves: (callback: (leaf: unknown) => void) => { documents.forEach(doc => callback(leaf(doc))); },
+      onLayoutReady: (callback: () => void) => {
+        if (isready) callback();
+        else waiting.push(callback);
+      }
     }
   });
+
   const plugin = new StatusDisplayPlugin(app, invalid<PluginManifest>({}));
   invalid<{ data: unknown }>(plugin).data = data;
-  return { plugin, main, popout, fire: (name, doc) => defined(listeners.get(name), name)({ doc }) };
+
+  return {
+    plugin, main, popout,
+    fire:   (name, doc) => defined(listeners.get(name), name)({ doc }),
+    finish: () => {
+      documents = [main, main, popout];
+      waiting.forEach(callback => callback());
+    }
+  };
 }
 
 describe("06.00.plugin.test.ts", () => {
@@ -45,45 +89,60 @@ describe("06.00.plugin.test.ts", () => {
       await plugin.onload();
       expect(plugin.settings).toEqual(plugin.getDefaultSettings());
     });
+
     it("adds its CSS to all open windows, and its settings page", async () => {
       const { plugin, main, popout } = setup();
       await plugin.onload();
+
       expect([main, popout].map(doc => texts(doc).length)).toEqual([1, 1]);
       expect(texts(main)[0]).toContain("content: \"❌\"");
       expect(invalid<{ tabs: unknown[] }>(plugin).tabs[0]).toBeInstanceOf(StatusDisplaySettingTab);
     });
+
     it("uses the saved settings", async () => {
-      const { plugin, main } = setup({ statuses: [], doneDateCheckMark: false });
+      const { plugin, main } = setup({ statuses: [], donedatecheckmark: false });
       await plugin.onload();
       expect(texts(main)).toEqual([""]);
     });
+
     it("follows windows that open and close", async () => {
       const { plugin, fire } = setup(), doc = fakeDocument();
       await plugin.onload();
+
       fire("window-open", doc);
       expect(doc.adoptedStyleSheets).toHaveLength(1);
+
       fire("window-close", doc);
       expect(doc.adoptedStyleSheets).toHaveLength(0);
     });
+
     it("applies changed settings at once", async () => {
       const { plugin, main } = setup();
       await plugin.onload();
+
       plugin.settings.statuses = [];
-      plugin.settings.doneDateCheckMark = false;
+      plugin.settings.donedatecheckmark = false;
       await plugin.saveSettings();
+
       expect(texts(main)).toEqual([""]);
     });
+
     it("applies settings that were changed outside of Obsidian", async () => {
       const { plugin, main } = setup();
       await plugin.onload();
-      invalid<{ data: unknown }>(plugin).data = { statuses: [], doneDateCheckMark: false };
+
+      invalid<{ data: unknown }>(plugin).data = { statuses: [], donedatecheckmark: false };
       await plugin.onExternalSettingsChange();
+
       expect(texts(main)).toEqual([""]);
     });
+
     it("removes its CSS when it is unloaded", async () => {
       const { plugin, main, popout } = setup();
       await plugin.onload();
+
       plugin.onunload();
+
       expect([main, popout].map(texts)).toEqual([[], []]);
     });
   });
@@ -92,18 +151,24 @@ describe("06.00.plugin.test.ts", () => {
     it("shows the tabs for the statuses and the done date", async () => {
       const { plugin } = setup();
       await plugin.onload();
+
       const tab = new StatusDisplaySettingTab(plugin.app, plugin, () => undefined);
       tab.display();
+
       expect(Array.from(tab.containerEl.querySelectorAll(".plugin-settings-subtab-nav-tab-name"), el => el.textContent)).toEqual(["Statuses", "Done date"]);
       expect(tab.containerEl.querySelectorAll("tbody tr")).toHaveLength(3);
     });
+
     it("adds the CSS to its window, which can be a window of its own", async () => {
       const { plugin } = setup(), doc = fakeDocument();
       await plugin.onload();
+
       const tab = defined(invalid<{ tabs: StatusDisplaySettingTab[] }>(plugin).tabs[0], "settings page");
       Object.defineProperty(tab.containerEl, "ownerDocument", { value: doc });
+
       tab.display();
       tab.display();
+
       expect(texts(doc)).toHaveLength(1);
       expect(texts(doc)[0]).toContain("content: \"❌\"");
     });
