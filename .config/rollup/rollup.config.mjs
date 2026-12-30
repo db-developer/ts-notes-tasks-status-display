@@ -20,7 +20,8 @@ const banner =
 export default {
   input: "src/lib/main.ts",
   output: {
-    dir: ".",              // main.js; the TypeScript plugin needs a folder that contains build/
+    // main.js; the TypeScript plugin needs a folder that contains build/
+    dir: ".",
     entryFileNames: "main.js",
     format: "cjs",
     exports: "default",

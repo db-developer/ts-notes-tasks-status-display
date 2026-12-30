@@ -14,8 +14,10 @@ export default defineConfig(
   { ignores: ["dist/**", "build/**", "node_modules/**", ".obsidian/**", "main.js", "src/test/tmp/**"] },
   js.configs.recommended,
   {
-    // code style for every linted file; Prettier is not used, because
-    // it removes the table-like alignment of import blocks
+    /*
+     *  code style for every linted file; Prettier is not used, because
+     *  it removes the table-like alignment of import blocks
+     */
     plugins: {
       "@stylistic": stylistic,
       "import-x":   importX,
@@ -29,8 +31,10 @@ export default defineConfig(
       }],
       // import blocks aligned like a table
       "local/align-imports": "error",
-      // no rule against multiple spaces: code is aligned like a table on
-      // purpose (imports, declarations, case branches, arguments)
+      /*
+       *  no rule against multiple spaces: code is aligned like a table on
+       *  purpose (imports, declarations, case branches, arguments)
+       */
       "@stylistic/no-trailing-spaces": "error",
       "@stylistic/quotes":             ["error", "double", { avoidEscape: true }],
       "@stylistic/semi":               ["error", "always"],
@@ -53,8 +57,10 @@ export default defineConfig(
     },
   },
   {
-    // tests: explicit any and async without await allowed;
-    // follow-up no-unsafe-* rules stay active and are disabled per line only
+    /*
+     *  tests: explicit any and async without await allowed;
+     *  follow-up no-unsafe-* rules stay active and are disabled per line only
+     */
     files: ["src/test/**/*.ts"],
     rules: {
       "@typescript-eslint/no-explicit-any": "off",
@@ -82,8 +88,10 @@ export default defineConfig(
     },
   },
   {
-    // TypeScript files in .config/ belong to no tsconfig project, so they
-    // are linted without type information
+    /*
+     *  TypeScript files in .config/ belong to no tsconfig project, so they
+     *  are linted without type information
+     */
     files: [".config/**/*.mts"],
     extends: [tseslint.configs.recommended],
   },
