@@ -77,7 +77,8 @@ A row opens in a window of its own:
 
 - **Closing the window saves the status.** If a value is not valid, the
   window stays open and shows the problem at its field.
-- **Esc discards your changes.**
+- **Esc discards your changes.** On phones and tablets, the button **Discard**
+  at the end of the window does the same.
 
 ### Examples
 
@@ -85,9 +86,9 @@ These three rows add an important task, a task in progress and a question:
 
 | Status | Name | Symbol | Color | Border width | Border color | Corner radius | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `[!]` | Important | `!` | `red` | none | none | none | A red exclamation mark instead of the checkbox |
-| `[/]` | In progress | none | `orange` | none | none | none | The ticked checkbox in orange |
-| `[?]` | Question | `?` | `var(--color-blue)` | `2` | `var(--color-blue)` | `50%` | A blue question mark in a blue circle |
+| `[!]` | Important | `!` | color: red | none | Default | none | A red exclamation mark instead of the checkbox |
+| `[/]` | In progress | none | color: orange | none | Default | none | The ticked checkbox in orange |
+| `[?]` | Question | `?` | color: blue | `2px` | color: blue | `50%` | A blue question mark in a blue circle |
 
 "none" means that the field stays empty. To see all six statuses, copy these
 tasks into a note:
@@ -108,16 +109,34 @@ tasks into a note:
 Only the status character is required. A field that you leave empty does not
 change the display of Obsidian or of your theme.
 
-| Field | Examples | Effect |
+| Field | Values | Effect |
 | --- | --- | --- |
-| Status character | `x`, `-`, `!` | The character between the brackets. Each character can have one row. |
-| Name | `Done` | Shown only in the settings. |
-| Symbol | `✔️`, `?` | Shown instead of the checkbox. |
+| Status character | One character | The character between the brackets. Each character can have one row. Obsidian accepts most emojis only as a symbol, not as a status character. |
+| Name | Any text | Shown only in the settings. |
+| Symbol | One character or emoji | Shown instead of the checkbox. |
 | Strike through | on, off | Strikes through the text after the checkbox. |
-| Color | `#ff0000`, `red`, `var(--color-red)` | Color of the symbol or, without a symbol, of the ticked checkbox. Emojis keep their own colors. |
-| Border width | `2`, `2px`, `0.1em` | Width of the border around the checkbox or the symbol. A number without a unit means pixels. |
-| Border color | `#ff0000`, `red`, `var(--color-red)` | Color of the border. |
-| Corner radius | `4`, `50%`, `8 0 8 0` | Rounds the corners. Up to four values, clockwise from the top left corner. |
+| Color | Default, a color of the theme or a color from the color picker | Color of the symbol or, without a symbol, of the ticked checkbox. Emojis keep their own colors. |
+| Opacity of the color | 0 % to 100 % | Makes the color transparent, and emojis paler. |
+| Border width | A whole number and a unit: `px`, `em`, `rem` | Width of the border around the checkbox or the symbol. |
+| Border color | The same as for the color | Color of the border. |
+| Opacity of the border color | 0 % to 100 % | Makes the border transparent. |
+| Corner radius | A whole number and a unit: `px`, `em`, `rem`, `%` | Rounds all corners. |
+
+You can select these colors of the theme:
+
+| Group | Colors |
+| --- | --- |
+| Palette | `color: red`, `color: orange`, `color: yellow`, `color: green`, `color: cyan`, `color: blue`, `color: purple`, `color: pink` |
+| Accent | `color: accent` |
+| Text | `text: normal`, `text: muted`, `text: faint`, `text: accent` |
+| Meaning | `text: success`, `text: warning`, `text: error` |
+| Checkbox | `checkbox: color`, `checkbox: border` |
+| Border | `border: normal` |
+
+They follow your theme: `color: red` looks as your theme defines red. A color
+that your theme does not define is not in the list. A color from the color
+picker appears in the list as a value such as `#aa5500` and stays the same in
+every theme.
 
 A row for `x` also applies to `[X]`, unless `X` has a row of its own.
 
@@ -129,6 +148,10 @@ A row for `x` also applies to `[X]`, unless `X` has a row of its own.
 
 This option, too, only changes the display. Your note still contains the ✅,
 so Tasks finds the done date as before.
+
+In Live Preview, the option applies to the whole line of a task: a ✅ that you
+write into the text of the task is shown as ✔️ as well. In the reading view, only
+the done date changes.
 
 ## What This Plugin Does Not Do
 
@@ -152,6 +175,7 @@ Good to know:
 - [Changelog](CHANGELOG.md): version history and release notes
 - [Design decisions](docs/design-decisions.md): why the plugin is built the
   way it is
+- [Roadmap](docs/roadmap.md): goal, planned releases, known limits and ideas
 - [AI report](AI.md): about AI-assisted development in this repository
 - [License](LICENSE): full license text
 

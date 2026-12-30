@@ -64,6 +64,72 @@
   flex-wrap: wrap;
 }
 
+/* two columns: the field, and next to it a color picker, a unit or the value of
+ * a slider. A field without a second control takes both columns. */
+.status-display-field .setting-item-control {
+  --status-display-main: 170px;
+  --status-display-side: 76px;
+  display: grid;
+  grid-template-columns: var(--status-display-main) var(--status-display-side);
+  gap: var(--size-4-2);
+}
+
+.is-phone .status-display-field .setting-item-control {
+  --status-display-main: 1fr;
+}
+
+.status-display-field .setting-item-control > * {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+}
+
+/* Obsidian fits a select box to its text */
+.status-display-field .setting-item-control select.dropdown {
+  width: 100%;
+  max-width: none;
+}
+
+.status-display-field .setting-item-control > :only-child {
+  grid-column: 1 / -1;
+}
+
+/* color and opacity are one group, without a line between them. Obsidian draws
+ * it with a selector of four classes, so this one needs more. */
+.modal .modal-content .setting-item.status-display-field.status-display-color {
+  padding-bottom: 0;
+}
+
+.modal .modal-content .setting-item.status-display-field.status-display-opacity {
+  border-top: none;
+}
+
+/* the color picker shows the opacity, too: the less, the more of the
+ * checkerboard behind the color is visible */
+.status-display-color input[type="color"]::-webkit-color-swatch-wrapper {
+  overflow: hidden;
+  padding: 0;
+  border-radius: var(--input-radius);
+  background: repeating-conic-gradient(var(--color-base-30) 0 25%, var(--color-base-60) 0 50%) 0 0 / 10px 10px;
+}
+
+.status-display-color input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 0;
+  opacity: var(--status-display-opacity, 1);
+}
+
+/* the value stands behind the slider, below the color picker */
+.status-display-opacity .setting-item-control .slider-value {
+  grid-area: 1 / 2;
+  text-align: end;
+}
+
+.status-display-opacity .setting-item-control .slider {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
 /* the description takes the rest of the line, the control stays next to it */
 body:not(.is-phone) .status-display-field .setting-item-info {
   flex: 1 1 0;

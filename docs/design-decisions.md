@@ -257,6 +257,24 @@ every internal module.
 **Consequences:** A header without a statement is no defect. Using an
 interface that is not public works, but it is not recommended.
 
+### The code formatting is the author's own
+
+**Context:** The code is not formatted like the output of common
+formatters. Among other things, imports, declarations and constants are
+aligned like tables, conditions have more parentheses than the language
+needs, and comments of several lines are always blocks.
+
+**Decision:** This formatting is the personal choice of the author and
+intended.
+
+**Reason:** The author maintains all projects alone and reads code
+faster in this form.
+
+**Consequences:** The formatting is no defect and no subject of reviews.
+Formatters such as Prettier are not used, because they would remove the
+alignment. A changed name can move the lines around it, so diffs may be
+larger than the change itself; this is accepted.
+
 ## Addendum: decisions of this project
 
 <!-- addendum begin -->
@@ -304,17 +322,20 @@ shown, and sheets of closed windows are dropped when the next one is attached.
 
 ### Values that become CSS are recognized, not cleaned
 
-**Context:** The settings contain free text for colors and sizes, and
+**Context:** Colors, opacities and sizes of the settings become CSS, and
 `data.json` can be edited by hand.
 
-**Decision:** A color or size becomes part of the CSS only if it has one of
-the documented forms. Everything else is left out. Status characters and
+**Decision:** The dialog offers only values that are permitted: colors are
+selected, sizes are whole numbers with a unit from a list. The CSS is generated
+from exactly these forms. Everything else is left out. Status characters and
 symbols are escaped as CSS strings.
 
 **Reason:** A list of permitted forms is short and complete. A list of
 dangerous characters never is.
 
-**Consequences:** Some valid CSS is rejected, e.g. `rgb(255 0 0)`.
+**Consequences:** Some valid CSS is left out if it is written into `data.json`,
+e.g. `tomato` or `1.5px`. The colors of Obsidian are stored by their names and
+become CSS variables, so that they follow the theme.
 
 ### The statuses have a table of their own
 
@@ -335,14 +356,17 @@ before its display changes.
 
 **Decision:** Closing the dialog checks the values and saves them. If a value
 is not valid, the dialog stays open and shows the problem at its field. Escape
-discards the changes, also those of a new status.
+discards the changes, also those of a new status. Phones and tablets usually have
+no Escape key, so the dialog has a button "Discard" there, and only there.
 
 **Reason:** The settings of Obsidian have no save button either.
 
 **Consequences:** Obsidian offers no documented way to tell Escape from the
 close button. The dialog uses the method `onEscapeKey`, which Obsidian calls,
 but does not document. If a future version no longer calls it, Escape works
-like the close button.
+like the close button. The same applies to `canDismiss`: with it, the dialog
+refuses to be swiped away on a phone as long as a value is not valid. Without
+it, the swipe would move the open dialog out of the screen.
 
 ### The types of Obsidian are older than its lowest supported version
 
@@ -367,4 +391,4 @@ Please file an issue in the repository of this project.
 
 [\[TOP\]](#design-decisions) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-30 05:59 -->
+<!-- template version: 2026-12-30 18:35 -->
