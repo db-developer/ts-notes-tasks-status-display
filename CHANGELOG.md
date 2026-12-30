@@ -36,6 +36,10 @@ This file records every change that affects users of the package, including chan
 
 - The files of a release carry an artifact attestation, so that users can verify that they were built from this repository (#25)
 
+### Changed
+
+- The plugin asks Obsidian for its language and no longer reads it from the local storage. If no language is set in Obsidian, the settings page now follows the language of the system, like Obsidian itself; so far, it was in English (#29)
+
 ## [0.1.1] - 2026-12-30
 
 ### Fixed
