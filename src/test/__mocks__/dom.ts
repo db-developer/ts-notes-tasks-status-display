@@ -8,6 +8,7 @@
  *  Issues:
  *  - #4 Settings page with an extensible table of statuses
  *  - #14 The color picker shows black for theme colors in other forms than rgb()
+ *  - #31 Build the settings page with getSettingDefinitions() instead of display()
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -45,7 +46,8 @@ export function installDomMethods(): void {
   Object.defineProperty(Node.prototype, "win", { get: () => window });
 
   Object.assign(Element.prototype, {
-    addClass(this: Element, ...names: string[]) { this.classList.add(...names); }
+    addClass(this: Element, ...names: string[]) { this.classList.add(...names); },
+    removeClass(this: Element, ...names: string[]) { this.classList.remove(...names); }
   });
 
   // jsdom cannot draw; a test that needs a color replaces this
