@@ -2,6 +2,9 @@
 
 **Define how each task status is displayed in Obsidian, without writing CSS.**
 
+**Compatible with the Obsidian plugin [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks):**
+your statuses look the same in your notes and in the results of Tasks queries.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Built with Grunt](https://cdn.gruntjs.com/builtwith.svg)](https://gruntjs.com/)
 ![Build & Test](https://github.com/db-developer/ts-notes-tasks-status-display/actions/workflows/ci.yml/badge.svg)
@@ -20,7 +23,11 @@ knows more than "open" and "done": a task can also be cancelled, in progress
 or have a status of your own. In your notes, however, many of these statuses
 look alike. This plugin is an add-on for Tasks. It lets you choose a symbol,
 a color and a border for every status, so that you can tell them apart at a
-glance.
+glance:
+
+![A note with six tasks: an open task with an empty checkbox, a done task with a green check mark and a cancelled task with a red cross, both struck through, an important task with a red exclamation mark, a task in progress with an orange checkbox and a question with a blue question mark in a circle](docs/images/note.png)
+
+The section [Examples](#examples) shows how to set up these six statuses.
 
 ## Features
 
@@ -68,6 +75,10 @@ To change them, open **Settings → Status Display for Tasks**:
 - The pencil opens a row for editing.
 - The trash can removes a row at once. The status then looks as it does
   without this plugin.
+
+With the three rows from the [examples](#examples), the table looks like this:
+
+![The settings page with a table of the six statuses: each row shows the status character, the name as the task is displayed in a note, a pencil and a trash can; below the table is the button "Add status"](docs/images/settings.png)
 
 A row opens in a window of its own:
 
