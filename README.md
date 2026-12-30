@@ -51,6 +51,25 @@ The section [Examples](#examples) shows how to set up these six statuses.
 
 ### Installation
 
+The plugin is listed in the
+[Obsidian community directory](https://community.obsidian.md/plugins/status-display-for-tasks):
+
+1. In Obsidian, open **Settings → Community plugins** and select **Browse**.
+2. Search for **Status Display for Tasks** and select **Install**.
+3. Select **Enable**.
+
+You can also install it with [BRAT](https://github.com/TfTHacker/obsidian42-brat),
+a plugin that installs and updates other plugins directly from their GitHub
+releases:
+
+1. Install and enable **BRAT** under **Settings → Community plugins**.
+2. Run the command **BRAT: Plugins: Add a beta plugin for testing (with or
+   without version)**.
+3. Enter `https://github.com/db-developer/ts-notes-tasks-status-display`, select
+   **Latest version** and then **Add plugin**.
+
+To install it by hand instead:
+
 1. Download `main.js`, `manifest.json` and `styles.css` from the
    [latest release](https://github.com/db-developer/ts-notes-tasks-status-display/releases).
 2. Put the three files into the folder
