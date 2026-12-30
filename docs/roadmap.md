@@ -44,6 +44,8 @@ planned: they follow when a bug is fixed.
 - Themes and CSS snippets can also style checkboxes. If one of them uses
   stricter rules for the same checkbox, its display wins.
 - Obsidian accepts most emojis only as a symbol, not as a status character.
+- In Live Preview, a short piece of the strike-through stays visible before the
+  text if the font has a very wide space, e.g. a monospace font.
 - In Live Preview, the check mark for the done date applies to the whole line
   of a task: symbol and date are plain text there, which CSS cannot select.
 - Obsidian documents no way to tell Escape from the close button of a dialog,
