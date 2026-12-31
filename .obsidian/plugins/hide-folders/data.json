@@ -7,6 +7,7 @@
   "attachmentFolderNames": [
     "attachments",
     "build",
+    "coverage",
     "dist",
     "dev",
     "node_modules",
