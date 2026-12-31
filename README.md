@@ -8,7 +8,7 @@ your statuses look the same in your notes and in the results of Tasks queries.
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Built with Grunt](https://cdn.gruntjs.com/builtwith.svg)](https://gruntjs.com/)
 ![Build & Test](https://github.com/db-developer/ts-notes-tasks-status-display/actions/workflows/ci.yml/badge.svg)
-[![Obsidian>=1.15.1](https://img.shields.io/badge/Obsidian-%3E%3D1.15.1-7C4DFF)](https://obsidian.md)
+[![Obsidian>=1.15.1](docs/images/obsidian-version.svg)](https://obsidian.md)
 
 [\[BOTTOM\]](#contributing) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
