@@ -17,6 +17,13 @@ your statuses look the same in your notes and in the results of Tasks queries.
 
 ---
 
+> **Version 1.0.0 is coming.** It has no breaking changes: the plugin works as
+> before, and your settings stay as they are. The new number only says that the
+> plugin is complete and ready for productive use. After that, new features follow
+> only if users ask for them. Do you miss something, such as
+> [colors for the text of a task](docs/roadmap.md#ideas-and-open-questions)?
+> Please open an [issue](https://github.com/db-developer/ts-notes-tasks-status-display/issues).
+
 ## Overview
 
 The [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) plugin

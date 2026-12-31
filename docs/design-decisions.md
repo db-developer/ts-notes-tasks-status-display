@@ -393,6 +393,28 @@ contributing guide".
 **Consequences:** The place differs from the other projects on purpose. Do not
 move the guide back to `docs/` when the template is applied again.
 
+### Version 1.0.0 comes without breaking changes
+
+**Context:** A new major version usually announces breaking changes, and many
+readers take a version 0.x for experimental. The development of this plugin was
+short and painless: in the opinion of its developer, it does what it was meant
+to do and is complete.
+
+**Decision:** Version 1.0.0 is released without a breaking change. It only says
+that the plugin is no longer experimental, but ready for productive use.
+
+**Reason:** The version number is the first thing users see of the state of a
+plugin. An additional 0.x would suggest that essential parts are still missing.
+
+**Consequences:** Nobody has to prepare for the update to 1.0.0, and saved
+settings stay valid. After that, the rules of the
+[README](../README.md#versioning) apply without exception: there is no further
+major release without a breaking change, and none is planned. Unless users ask
+for more, 1.x is therefore the last release line, and it only receives
+maintenance: bug fixes, updates of the dependencies and adaptations to new
+versions of Obsidian and Tasks. A quiet repository means that the plugin is
+finished, not that it is abandoned.
+
 <!-- addendum end -->
 
 ## Feedback

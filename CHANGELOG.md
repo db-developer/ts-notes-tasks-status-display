@@ -30,6 +30,12 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [0.1.4] - 2026-12-31
+
+### Added
+
+- The README announces version 1.0.0: it has no breaking changes and says that the plugin is complete and ready for productive use. After that, new features follow only if users ask for them (#47)
+
 ## [0.1.3] - 2026-12-31
 
 ### Added
