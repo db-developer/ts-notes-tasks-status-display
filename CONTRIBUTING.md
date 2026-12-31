@@ -1,6 +1,6 @@
 # Contributing guidelines
 
-[\[BOTTOM\]](#feedback) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[BOTTOM\]](#feedback) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 ## Certificate of origin
 
@@ -57,7 +57,7 @@ them.
    issue, and reference the issue in it.
 5. Update `README.md` if the change affects the public interface of the
    plugin: its settings, or the lowest supported version of Obsidian (see
-   section [versioning](../README.md#versioning)).
+   section [versioning](README.md#versioning)).
 6. Leave the version alone: the project owner sets the version, merges
    accepted pull requests and publishes releases.
 
@@ -67,6 +67,6 @@ Do you feel these guidelines are missing essential information? Found a
 typo? Please file an issue on
 [GitHub](https://github.com/db-developer/ts-notes-tasks-status-display/issues).
 
-[\[TOP\]](#contributing-guidelines) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[TOP\]](#contributing-guidelines) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 <!-- template version: 2026-12-30 05:53 -->

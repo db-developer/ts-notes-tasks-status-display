@@ -382,6 +382,25 @@ check would accept functions that the lowest supported version does not have.
 **Consequences:** An update of the package belongs together with a change of
 `minAppVersion`.
 
+### The contributing guide is in the root folder
+
+**Context:** The template of the projects puts the contributing guide into
+`docs/contributing.md`. GitHub finds it there, and also in `.github/`. The
+community directory of Obsidian shows a scorecard for every plugin, which
+reports a missing contributing guide.
+
+**Decision:** The guide of this project is `CONTRIBUTING.md` in the root folder.
+
+**Reason:** Of these three places, the directory finds the guide only in the root
+folder. This is not documented; a comparison of the scorecards of ten plugins on
+2026-12-31 showed it. Three plugins with `CONTRIBUTING.md` in the root folder had
+a guide according to the directory. Four with a guide in `.github/` and three
+with one in `docs/`, this plugin included, were reported as "Missing
+contributing guide".
+
+**Consequences:** The place differs from the other projects on purpose. Do not
+move the guide back to `docs/` when the template is applied again.
+
 <!-- addendum end -->
 
 ## Feedback
