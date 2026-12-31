@@ -203,6 +203,8 @@ Good to know:
 - [Design decisions](docs/design-decisions.md): why the plugin is built the
   way it is
 - [Roadmap](docs/roadmap.md): goal, planned releases, known limits and ideas
+- [Contributing guidelines](docs/contributing.md): how to propose and submit a
+  change
 - [AI report](AI.md): about AI-assisted development in this repository
 - [License](LICENSE): full license text
 
@@ -241,7 +243,8 @@ README and in the section "Deprecated" of the [CHANGELOG](CHANGELOG.md).
 
 ## Contributing
 
-Contributions are welcome! Please open an issue on
+Contributions are welcome! Please read the
+[contributing guidelines](docs/contributing.md) or open an issue on
 [GitHub](https://github.com/db-developer/ts-notes-tasks-status-display/issues).
 
 [\[TOP\]](#overview) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
