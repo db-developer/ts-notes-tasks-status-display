@@ -9,6 +9,7 @@
  *  - #5 README and project documentation
  *  - #8 Select colors and units in the status dialog instead of typing them
  *  - #9 Offer more colors of the theme, with translated names
+ *  - #35 The Obsidian badge is missing in the community directory
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -140,7 +141,18 @@ describe("07.00.readme.test.ts", () => {
       expect(README).toContain(`# ${manifest.name}\n`);
       expect(README).toContain(`.obsidian/plugins/${manifest.id}/`);
       expect(README).toContain(`Obsidian ${manifest.minAppVersion} or later`);
-      expect(README).toContain(`Obsidian-%3E%3D${manifest.minAppVersion}-`);
+    });
+
+    it("shows the minimum version of Obsidian in a badge from the repository (#35)", () => {
+      const file    = "docs/images/obsidian-version.svg";
+      const version = `&gt;=${manifest.minAppVersion}`;
+      const badge   = readFileSync(path.resolve(import.meta.dirname, "../..", file), "utf8");
+
+      expect(README).toContain(`[![Obsidian>=${manifest.minAppVersion}](${file})](https://obsidian.md)`);
+      expect(badge).toContain(`aria-label="Obsidian: ${version}"`);
+      expect(badge).toContain(`<title>Obsidian: ${version}</title>`);
+      // the visible text and its two shadows
+      expect(badge.match(/&gt;=[\d.]+(?=<\/text>)/g)).toEqual([version, version, version]);
     });
   });
 });
