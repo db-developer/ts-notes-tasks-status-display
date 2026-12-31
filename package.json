@@ -1,6 +1,6 @@
 {
   "name": "ts-notes-tasks-status-display",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Obsidian plugin: define how each task status of the Tasks plugin is displayed",
   "private": true,
   "license": "MIT",

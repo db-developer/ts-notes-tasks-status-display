@@ -30,6 +30,16 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [0.1.3] - 2026-12-31
+
+### Added
+
+- The documentation has a contributing guide: how to propose and submit a change (#36)
+
+### Changed
+
+- The README shows the lowest supported version of Obsidian with an image from this repository, no longer with one from an external service (#35)
+
 ## [0.1.2] - 2026-12-31
 
 ### Added
