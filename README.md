@@ -203,6 +203,8 @@ Good to know:
 - [Design decisions](docs/design-decisions.md): why the plugin is built the
   way it is
 - [Roadmap](docs/roadmap.md): goal, planned releases, known limits and ideas
+- [Obsidian vault](docs/obsidian.md): why this repository is a vault, and which
+  plugins it contains
 - [Contributing guidelines](CONTRIBUTING.md): how to propose and submit a
   change
 - [AI report](AI.md): about AI-assisted development in this repository
