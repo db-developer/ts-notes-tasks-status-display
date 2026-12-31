@@ -26,18 +26,33 @@ note.
 - The settings page is available in English and German. On phones and tablets,
   its dialog has a button to discard changes.
 - The code has been reviewed by the developer.
+- In the opinion of its developer, the plugin is complete. It is still
+  maintained: bugs are fixed, dependencies are updated, and the plugin is
+  adapted to new versions of Obsidian and Tasks if necessary. New features
+  follow only if users ask for them.
 
 ## Planned releases
-
-None yet.
 
 The README, section [versioning](../README.md#versioning), defines what a
 major, a minor and a patch release may change. Patch releases are not
 planned: they follow when a bug is fixed.
 
+| Version | Kind | Topic | State |
+| --- | --- | --- | --- |
+| 1.0.0 | major | Ready for productive use, without breaking changes | announced |
+
 <!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
 
 <!-- volatile end -->
+
+### 1.0.0: ready for productive use
+
+- **The version shows that the plugin is no longer experimental.** Nothing
+  changes for users, and saved settings stay valid
+  ([design decision](design-decisions.md#version-100-comes-without-breaking-changes),
+  [#48](https://github.com/db-developer/ts-notes-tasks-status-display/issues/48)).
+
+No release is planned after 1.0.0.
 
 ## Known limits
 
@@ -56,7 +71,20 @@ planned: they follow when a bug is fixed.
 
 ## Ideas and open questions
 
-None yet.
+These ideas are implemented only if users ask for them. If you would like to have
+one of them, please open an
+[issue](https://github.com/db-developer/ts-notes-tasks-status-display/issues).
+
+- **Colors for the text of a task.** The text gets a color of its own, or one that
+  depends on the urgency of the task (its priority or due date) or on whether it
+  is open or done.
+- **Colors for the background of a task.** Like the color of the text, the
+  background depends on the urgency or on the status of the task.
+
+Open question: Tasks marks priority and dates for CSS only in the reading view and
+in the results of its queries, not in Live Preview
+([documentation of Tasks](https://publish.obsidian.md/tasks/Advanced/Styling)).
+Colors that depend on the urgency need another way there.
 
 ## Feedback
 
